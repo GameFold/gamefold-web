@@ -28,9 +28,9 @@
 <main class="container">
   <article class="legal-article">
     <h1 class="page-title">Delete your account</h1>
-    <p class="last-updated">Last updated: October 11, 2026</p>
+    <p class="last-updated">Last updated: December 3, 2026</p>
 
-    <p>You can permanently delete your GameFold account at any time. Deletion is immediate and irreversible — all of your personal data and user-generated content will be removed from our systems.</p>
+    <p>You can permanently delete your GameFold account at any time. Deletion is immediate and irreversible — your personal data and user-generated content are removed from our database right away. <a href="#retention">Retention after deletion</a> explains what happens to backups, usage analytics and crash reports.</p>
 
     <div class="note">
       <strong>What gets deleted</strong>
@@ -66,11 +66,12 @@
     </ul>
     <p>To delete anything else (for example, specific games in your library) without deleting your account, email <a href="mailto:privacy@gamefold.app">privacy@gamefold.app</a> from your account's email address and tell us what to remove. We'll do it within 30 days.</p>
 
-    <h2>Retention after deletion</h2>
+    <h2 id="retention">Retention after deletion</h2>
     <ul>
       <li><strong>Personal data in our active databases</strong>: removed immediately on deletion.</li>
-      <li><strong>Encrypted backups</strong>: purged within 30 days of deletion during regular backup rotation.</li>
-      <li><strong>Usage analytics and crash reports</strong> (PostHog, Sentry): they are linked only to a random ID, never to your email or username. They are not removed when you delete your account; they expire under the retention periods in our <a href="/privacy.html">Privacy Policy</a>.</li>
+      <li><strong>Encrypted backups</strong>: copies in our database provider's encrypted backups disappear as those backups rotate.</li>
+      <li><strong>Usage analytics</strong> (PostHog): linked only to a random ID, never to your email or username. When you delete your account, we ask PostHog to delete them, which can take up to a week.</li>
+      <li><strong>Crash reports</strong> (Sentry): never linked to your email or username. They are not removed when you delete your account; they expire within 30 days, as described in our <a href="/privacy.html">Privacy Policy</a>.</li>
       <li><strong>Legal obligations</strong>: if we are required by Spanish or EU law to retain specific data (e.g., abuse-related reports for 12 months), we will notify you and retain only the minimum legally required.</li>
     </ul>
 

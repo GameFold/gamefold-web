@@ -32,7 +32,7 @@
   <article class="legal-article">
     <h1 class="page-title">Privacy Policy</h1>
     <p class="lang-switch"><a href="/es/privacy.html" hreflang="es" lang="es">Leer en español</a></p>
-    <p class="last-updated">Last updated: November 30, 2026</p>
+    <p class="last-updated">Last updated: December 3, 2026</p>
 
     <div class="note">
       <strong>Summary</strong>
@@ -70,7 +70,7 @@
     <h3>Automatically collected data</h3>
     <ul>
       <li>Crash and error reports (Sentry) — on by default, you can turn them off in Settings. A report contains the error and its stack trace, technical details of your device and the app (such as device model, operating system, app version, language, and time zone), the recent in-app steps that led to the error, and a random identifier. It never contains your email, username, IP address, screenshots, or recordings of your screen.</li>
-      <li>Usage analytics (PostHog) — only if you opt in. Events such as viewing a game, adding a game to your library, or creating a review or list, linked to your random account ID and the date your account was created, plus technical details of your device and the app: device manufacturer and model, operating system, the app's name, version, and build, language and region, time zone, screen size, and a random ID for each app session. PostHog may use the IP address of the request to estimate your approximate location (such as your country or city). We never send your email to PostHog.</li>
+      <li>Usage analytics (PostHog) — only if you opt in. Events such as viewing a game, adding a game to your library, or creating a review or list, linked to your random account ID and the date your account was created, plus technical details of your device and the app: device manufacturer and model, operating system, the app's name, version, and build, language and region, time zone, screen size, and a random ID for each app session. PostHog may use the IP address of the request to estimate your approximate location (such as your country or city), but does not store the IP address. We never send your email to PostHog.</li>
     </ul>
 
     <p>We do <strong>not</strong> collect your precise location, contacts, photos or files from your device, or financial information. The only location data is the approximate location PostHog may estimate from your IP address, and only if you opt in to usage analytics.</p>
@@ -119,18 +119,18 @@
     <ul>
       <li><strong>Account data</strong>: Retained as long as your account is active. Deleted when you delete your account.</li>
       <li><strong>User-generated content</strong> (reviews, lists): Retained as long as your account is active. Permanently deleted upon account deletion via cascade.</li>
-      <li><strong>Analytics data</strong>: Linked only to a random account ID (pseudonymous). Individual event data is not retained beyond 90 days.</li>
+      <li><strong>Analytics data</strong>: Linked only to a random account ID (pseudonymous). Individual events are kept for up to 1 year. When you delete your account, we ask PostHog to delete your analytics data too, which can take up to a week.</li>
       <li><strong>Error logs</strong>: Retained for up to 30 days in Sentry, then automatically purged.</li>
       <li><strong>Push notification tokens</strong>: Cleared upon sign-out or account deletion.</li>
     </ul>
-    <p>When you delete your account, all associated personal data is permanently and irreversibly removed from our systems. See our <a href="/delete-account.html">account deletion page</a> for details.</p>
+    <p>When you delete your account, your account data and content are permanently removed from our database right away. Copies in our database provider's encrypted backups disappear as those backups rotate. We ask PostHog to delete your analytics data, and crash and error reports expire within 30 days. See our <a href="/delete-account.html">account deletion page</a> for details.</p>
 
     <h2>8. Your Rights</h2>
     <p>Under the LOPDP (arts. 12 to 20), you have the following rights:</p>
     <ul>
       <li><strong>Access</strong> — View your data directly in the app (profile, reviews, lists, settings).</li>
       <li><strong>Rectification and update</strong> — Edit your profile, reviews, and lists at any time.</li>
-      <li><strong>Deletion</strong> — <a href="/delete-account.html">Delete your account permanently</a> from Settings. All data is cascade-deleted.</li>
+      <li><strong>Deletion</strong> — <a href="/delete-account.html">Delete your account permanently</a> from Settings. Your data is deleted as described in section 7.</li>
       <li><strong>Data portability</strong> — Request an export of your data by contacting us.</li>
       <li><strong>Withdraw consent / opt out</strong> — Turn off usage analytics or crash reports at any time in Settings &gt; Privacy &amp; Safety.</li>
       <li><strong>Suspension of processing</strong> — Contact us to request that we suspend processing.</li>
