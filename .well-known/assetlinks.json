@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gamefold.app",
+      "sha256_cert_fingerprints": [
+        "E9:F0:E6:94:A7:5C:FA:BA:52:C4:8F:70:DD:86:B7:F2:71:93:FE:28:45:25:93:19:7E:09:AA:E8:1E:9A:85:61",
+        "4A:4D:0E:A4:47:F4:79:90:37:67:1B:98:AF:2D:60:18:47:7D:39:20:D9:CA:8A:86:43:7E:85:20:00:C2:29:87"
+      ]
+    }
+  }
+]
