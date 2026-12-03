@@ -36,7 +36,7 @@
 
     <div class="note">
       <strong>Resumen</strong>
-      Recopilamos los datos personales necesarios para que GameFold funcione: tu correo, tu nombre de usuario, tu fecha de nacimiento (para comprobar que tienes al menos 13 años) y todo lo que creas en la app. Si inicias sesión con Google, también recibimos tu nombre y un enlace a tu foto de perfil de Google. Los informes de fallos están activados por defecto, nunca incluyen tu correo ni tu nombre de usuario, y puedes desactivarlos; la analítica de uso está desactivada salvo que la actives. Puedes eliminar tu cuenta en cualquier momento; en la sección 7 se explica qué se elimina de inmediato y qué caduca después.
+      Recopilamos los datos personales necesarios para que GameFold funcione: tu correo, tu nombre de usuario, tu fecha de nacimiento (para comprobar que tienes al menos 13 años) y todo lo que creas en la app. Si inicias sesión con Google, también recibimos tu nombre y un enlace a tu foto de perfil de Google. Los informes de fallos están activados por defecto, nunca incluyen tu correo ni tu nombre de usuario, y puedes desactivarlos; la analítica de uso está desactivada salvo que la actives. Puedes eliminar tu cuenta y todos tus datos en cualquier momento.
     </div>
 
     <h2>1. Responsable del tratamiento</h2>
@@ -71,7 +71,7 @@
     <h3>Datos que se recopilan automáticamente</h3>
     <ul>
       <li>Informes de fallos y errores (Sentry): activados por defecto; puedes desactivarlos en Configuración. Un informe contiene el error y su traza, datos técnicos de tu dispositivo y de la app (como el modelo del dispositivo, el sistema operativo, la versión de la app, el idioma y la zona horaria), los últimos pasos que diste en la app antes del error y un identificador aleatorio. Nunca contiene tu correo, tu nombre de usuario, tu dirección IP, capturas de pantalla ni grabaciones de tu pantalla.</li>
-      <li>Analítica de uso (PostHog): solo si la activas. Eventos como ver un juego, agregar un juego a tu biblioteca o crear una reseña o una lista, vinculados a tu ID de cuenta aleatorio y a la fecha en que creaste tu cuenta, además de datos técnicos de tu dispositivo y de la app: el fabricante y el modelo del dispositivo, el sistema operativo, el nombre, la versión y la compilación de la app, el idioma y la región, la zona horaria, el tamaño de la pantalla y un ID aleatorio de cada sesión en la app. PostHog puede usar la dirección IP de la solicitud para estimar tu ubicación aproximada (como tu país o ciudad). Nunca enviamos tu correo a PostHog.</li>
+      <li>Analítica de uso (PostHog): solo si la activas. Eventos como ver un juego, agregar un juego a tu biblioteca o crear una reseña o una lista, vinculados a tu ID de cuenta aleatorio y a la fecha en que creaste tu cuenta, además de datos técnicos de tu dispositivo y de la app: el fabricante y el modelo del dispositivo, el sistema operativo, el nombre, la versión y la compilación de la app, el idioma y la región, la zona horaria, el tamaño de la pantalla y un ID aleatorio de cada sesión en la app. PostHog puede usar la dirección IP de la solicitud para estimar tu ubicación aproximada (como tu país o ciudad), pero no guarda la dirección IP. Nunca enviamos tu correo a PostHog.</li>
       <li>Token de notificaciones push: solo si permites las notificaciones. Un identificador de tu dispositivo que nos permite enviarte notificaciones. Lo guardamos con tu cuenta y se lo pasamos a Expo para entregarlas.</li>
     </ul>
 
@@ -123,11 +123,11 @@
     <ul>
       <li><strong>Datos de la cuenta</strong>: se conservan mientras tu cuenta esté activa. Se eliminan cuando eliminas tu cuenta.</li>
       <li><strong>Contenido que generas</strong> (reseñas, listas): se conserva mientras tu cuenta esté activa. Se elimina de forma permanente, en cascada, al eliminar tu cuenta.</li>
-      <li><strong>Datos de analítica</strong>: vinculados solo a un ID de cuenta aleatorio (seudonimizados). Los datos de cada evento no se conservan más de 90 días.</li>
+      <li><strong>Datos de analítica</strong>: vinculados solo a un ID de cuenta aleatorio (seudonimizados). Cada evento se conserva hasta 1 año. Cuando eliminas tu cuenta, también le pedimos a PostHog que borre tus datos de analítica, lo que puede tardar hasta una semana.</li>
       <li><strong>Registros de errores</strong>: se conservan hasta 30 días en Sentry y luego se eliminan automáticamente.</li>
       <li><strong>Tokens de notificaciones push</strong>: se borran al cerrar sesión o al eliminar la cuenta.</li>
     </ul>
-    <p>Cuando eliminas tu cuenta, los datos de tu cuenta y tu contenido se eliminan de nuestra base de datos de forma permanente y de inmediato. En las copias de seguridad cifradas de nuestro proveedor de base de datos, desaparecen a medida que esas copias se renuevan. La analítica de uso y los registros de errores no se eliminan con tu cuenta; caducan según los plazos de conservación indicados arriba. Consulta los detalles en nuestra <a href="/delete-account.html">página de eliminación de cuenta</a> (en inglés).</p>
+    <p>Cuando eliminas tu cuenta, los datos de tu cuenta y tu contenido se eliminan de nuestra base de datos de forma permanente y de inmediato. En las copias de seguridad cifradas de nuestro proveedor de base de datos, desaparecen a medida que esas copias se renuevan. Le pedimos a PostHog que borre tus datos de analítica, y los informes de fallos y errores caducan en un plazo de 30 días. Consulta los detalles en nuestra <a href="/delete-account.html">página de eliminación de cuenta</a> (en inglés).</p>
 
     <h2>8. Tus derechos</h2>
     <p>Conforme a la LOPDP (arts. 12 a 20), tienes los siguientes derechos:</p>

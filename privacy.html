@@ -36,7 +36,7 @@
 
     <div class="note">
       <strong>Summary</strong>
-      We collect the personal data needed to run GameFold — your email, username, date of birth (to check you are at least 13), and anything you create in the app. If you sign in with Google, we also receive your name and a link to your Google profile picture. Crash reports are on by default, never include your email or username, and you can turn them off; usage analytics are off unless you opt in. You can delete your account at any time; section 7 explains what is removed right away and what expires later.
+      We collect the personal data needed to run GameFold — your email, username, date of birth (to check you are at least 13), and anything you create in the app. If you sign in with Google, we also receive your name and a link to your Google profile picture. Crash reports are on by default, never include your email or username, and you can turn them off; usage analytics are off unless you opt in. You can delete your account and all your data at any time.
     </div>
 
     <h2>1. Data Controller</h2>
@@ -71,7 +71,7 @@
     <h3>Automatically collected data</h3>
     <ul>
       <li>Crash and error reports (Sentry) — on by default, you can turn them off in Settings. A report contains the error and its stack trace, technical details of your device and the app (such as device model, operating system, app version, language, and time zone), the recent in-app steps that led to the error, and a random identifier. It never contains your email, username, IP address, screenshots, or recordings of your screen.</li>
-      <li>Usage analytics (PostHog) — only if you opt in. Events such as viewing a game, adding a game to your library, or creating a review or list, linked to your random account ID and the date your account was created, plus technical details of your device and the app: device manufacturer and model, operating system, the app's name, version, and build, language and region, time zone, screen size, and a random ID for each app session. PostHog may use the IP address of the request to estimate your approximate location (such as your country or city). We never send your email to PostHog.</li>
+      <li>Usage analytics (PostHog) — only if you opt in. Events such as viewing a game, adding a game to your library, or creating a review or list, linked to your random account ID and the date your account was created, plus technical details of your device and the app: device manufacturer and model, operating system, the app's name, version, and build, language and region, time zone, screen size, and a random ID for each app session. PostHog may use the IP address of the request to estimate your approximate location (such as your country or city), but does not store the IP address. We never send your email to PostHog.</li>
       <li>Push notification token — only if you allow notifications. An identifier for your device that lets us send it notifications. We store it with your account and pass it to Expo to deliver them.</li>
     </ul>
 
@@ -123,11 +123,11 @@
     <ul>
       <li><strong>Account data</strong>: Retained as long as your account is active. Deleted when you delete your account.</li>
       <li><strong>User-generated content</strong> (reviews, lists): Retained as long as your account is active. Permanently deleted upon account deletion via cascade.</li>
-      <li><strong>Analytics data</strong>: Linked only to a random account ID (pseudonymous). Individual event data is not retained beyond 90 days.</li>
+      <li><strong>Analytics data</strong>: Linked only to a random account ID (pseudonymous). Individual events are kept for up to 1 year. When you delete your account, we ask PostHog to delete your analytics data too, which can take up to a week.</li>
       <li><strong>Error logs</strong>: Retained for up to 30 days in Sentry, then automatically purged.</li>
       <li><strong>Push notification tokens</strong>: Cleared upon sign-out or account deletion.</li>
     </ul>
-    <p>When you delete your account, your account data and content are permanently removed from our database right away. Copies in our database provider's encrypted backups disappear as those backups rotate. Usage analytics and error logs are not removed with your account; they expire under the retention periods above. See our <a href="/delete-account.html">account deletion page</a> for details.</p>
+    <p>When you delete your account, your account data and content are permanently removed from our database right away. Copies in our database provider's encrypted backups disappear as those backups rotate. We ask PostHog to delete your analytics data, and crash and error reports expire within 30 days. See our <a href="/delete-account.html">account deletion page</a> for details.</p>
 
     <h2>8. Your Rights</h2>
     <p>Under the LOPDP (arts. 12 to 20), you have the following rights:</p>
