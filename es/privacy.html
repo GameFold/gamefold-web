@@ -72,7 +72,7 @@
     <ul>
       <li>Informes de fallos y errores (Sentry): activados por defecto; puedes desactivarlos en Configuración. Un informe contiene el error y su traza, datos técnicos de tu dispositivo y de la app (como el modelo del dispositivo, el sistema operativo, la versión de la app, el idioma y la zona horaria), los últimos pasos que diste en la app antes del error y un identificador aleatorio. Nunca contiene tu correo, tu nombre de usuario, tu dirección IP, capturas de pantalla ni grabaciones de tu pantalla.</li>
       <li>Analítica de uso (PostHog): solo si la activas. Eventos como ver un juego, agregar un juego a tu biblioteca o crear una reseña o una lista, vinculados a tu ID de cuenta aleatorio y a la fecha en que creaste tu cuenta, además de datos técnicos de tu dispositivo y de la app: el fabricante y el modelo del dispositivo, el sistema operativo, el nombre, la versión y la compilación de la app, el idioma y la región, la zona horaria, el tamaño de la pantalla y un ID aleatorio de cada sesión en la app. PostHog puede usar la dirección IP de la solicitud para estimar tu ubicación aproximada (como tu país o ciudad). Nunca enviamos tu correo a PostHog.</li>
-      <li>Token de notificaciones push: solo si permites las notificaciones. Un identificador de tu dispositivo que nos permite enviarte notificaciones. Lo guardamos con tu cuenta y se lo pasamos a Expo para entregarlas.</li>
+      <li>Token de notificaciones push: solo si las notificaciones de GameFold están activadas en tu dispositivo. Un identificador de tu dispositivo que nos permite enviarte notificaciones. Lo guardamos con tu cuenta y se lo pasamos a Expo para entregarlas.</li>
     </ul>
 
     <p><strong>No</strong> recopilamos tu ubicación precisa, tus contactos, las fotos o archivos de tu dispositivo ni información financiera. Los únicos datos de ubicación son la ubicación aproximada que PostHog puede estimar a partir de tu dirección IP, y solo si activas la analítica de uso.</p>
@@ -82,7 +82,7 @@
     <ul>
       <li><strong>Ejecución de un contrato</strong> (art. 7.5 LOPDP): los datos de la cuenta y el contenido que generas son necesarios para darte el servicio en el que te registraste.</li>
       <li><strong>Consentimiento</strong> (art. 7.1 LOPDP): la analítica de uso (PostHog) solo funciona si la activas. Puedes retirar tu consentimiento en cualquier momento en Configuración, sin que eso afecte al servicio principal.</li>
-      <li><strong>Interés legítimo</strong> (art. 7.8 LOPDP): los informes de fallos y errores (Sentry), sin identificadores personales, para mantener la app estable; y las medidas básicas de seguridad y de prevención de abusos. Puedes desactivar los informes de fallos en cualquier momento en Configuración.</li>
+      <li><strong>Interés legítimo</strong> (art. 7.8 LOPDP): los informes de fallos y errores (Sentry), sin identificadores personales, para mantener la app estable; las notificaciones push sobre la actividad de tu cuenta, como un nuevo seguidor o un me gusta en tu reseña o tu lista, con el token de notificaciones push de tu dispositivo y el identificador de instalación que crea el SDK de Firebase de Google en Android; y las medidas básicas de seguridad y de prevención de abusos. Puedes desactivar los informes de fallos y las notificaciones push en cualquier momento en Configuración.</li>
     </ul>
     <p>Si estás en la Unión Europea, también puede aplicarse el RGPD. Sus bases legales equivalentes están en el art. 6.1 (b, a y f).</p>
 
@@ -94,7 +94,7 @@
       <li>Aplicar la edad mínima de 13 años</li>
       <li>Corregir fallos y errores (salvo que desactives los informes de fallos)</li>
       <li>Analizar cómo se usa la app para mejorar la experiencia (solo con tu consentimiento)</li>
-      <li>Enviarte notificaciones push (solo si das permiso)</li>
+      <li>Enviarte notificaciones push (solo si están activadas en tu dispositivo; puedes desactivarlas en Configuración)</li>
       <li>Detectar y prevenir abusos o el mal uso del servicio</li>
     </ul>
 
@@ -106,7 +106,7 @@
       <li><strong>Sentry</strong> (seguimiento de errores): recibe informes de fallos y errores sin identificadores personales. Está activado por defecto; puedes desactivarlo en Configuración. Privacidad: <a href="https://sentry.io/privacy" target="_blank" rel="noopener">sentry.io/privacy</a></li>
       <li><strong>RAWG API</strong> (datos de juegos): consultamos información de juegos por ti; no compartimos datos personales con RAWG.</li>
       <li><strong>Inicio de sesión con Google</strong> (autenticación opcional): si eliges iniciar sesión con Google, al proceso de autenticación se aplica la política de privacidad de Google.</li>
-      <li><strong>Expo</strong> (envío de notificaciones push): si permites las notificaciones, cada una pasa por el servicio push de Expo para llegar a tu dispositivo, junto con su token de notificaciones push. Una notificación puede incluir el nombre del jugador que te siguió o al que le gustó tu reseña o tu lista, el nombre del juego o de la lista, e identificadores internos que la app usa para abrir la pantalla correcta. Privacidad: <a href="https://expo.dev/privacy" target="_blank" rel="noopener">expo.dev/privacy</a></li>
+      <li><strong>Expo</strong> (envío de notificaciones push): si las notificaciones de GameFold están activadas en tu dispositivo, cada una pasa por el servicio push de Expo para llegar a tu dispositivo, junto con su token de notificaciones push. Una notificación puede incluir el nombre del jugador que te siguió o al que le gustó tu reseña o tu lista, el nombre del juego o de la lista, e identificadores internos que la app usa para abrir la pantalla correcta. Privacidad: <a href="https://expo.dev/privacy" target="_blank" rel="noopener">expo.dev/privacy</a></li>
       <li><strong>Google Firebase Cloud Messaging</strong> (entrega de notificaciones en Android): Google entrega las notificaciones en los dispositivos Android. Para recibirlas, el SDK de Firebase de Google que usa la app crea un identificador de tu instalación de la app. Privacidad: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
     </ul>
     <p><strong>No</strong> vendemos, alquilamos ni compartimos tus datos personales con anunciantes ni con intermediarios de datos.</p>
