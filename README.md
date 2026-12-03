@@ -7,7 +7,7 @@ Static site served via GitHub Pages at `gamefold.app`.
 ## Pages
 
 - `/` — Landing
-- `/privacy.html` — Privacy Policy (GDPR / LOPDGDD / COPPA aligned)
+- `/privacy.html` — Privacy Policy (Ecuador's LOPDP, with the GDPR for users in the EU and COPPA)
 - `/terms.html` — Terms of Service
 - `/es/privacy.html`, `/es/terms.html` — Spanish versions of the two above, linked both ways
 - `/delete-account.html` — Public account deletion instructions (required by Google Play)
