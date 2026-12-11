@@ -11,11 +11,12 @@ Static site served via GitHub Pages at `gamefold.app`.
 - `/terms.html` — Terms of Service
 - `/es/privacy.html`, `/es/terms.html` — Spanish versions of the two above, linked both ways
 - `/delete-account.html` — Public account deletion instructions (required by Google Play)
+- `/es/delete-account.html` — Spanish version of the deletion page, linked both ways
 - `/support.html` — Support & FAQ
 - `/auth/confirm/` — Sign-up email confirmation (EN/ES). The app's confirmation email links here with a one-time `token_hash`; the page verifies it with Supabase when the user taps the button. Not indexed. See [GameFold#164](https://github.com/GameFold/GameFold/issues/164) and the "Auth emails" section of `docs/SECURITY.md` in the app repo.
 - `/404.html` — Not-found page
 
-The legal pages mirror the in-app text in `src/constants/legalContent.ts` (GameFold repo), in English and Spanish. Change both languages, in the app and here, together.
+The legal pages mirror the in-app text in `src/constants/legalContent.ts` (GameFold repo), in English and Spanish. Change both languages, in the app and here, together. The deletion page has no in-app copy, but its two languages change together too (GameFold#829).
 
 ## Android App Links
 
