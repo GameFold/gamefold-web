@@ -14,13 +14,13 @@ Static site served via GitHub Pages at `gamefold.app`.
 - `/es/delete-account.html` — Spanish version of the deletion page, linked both ways
 - `/support.html` — Support & FAQ
 - `/auth/confirm/` — Sign-up email confirmation (EN/ES). The app's confirmation email links here with a one-time `token_hash`; the page verifies it with Supabase when the user taps the button. Not indexed. See [GameFold#164](https://github.com/GameFold/GameFold/issues/164) and the "Auth emails" section of `docs/SECURITY.md` in the app repo.
-- `/404.html` — Not-found page
+- `/404.html` — Not-found page. It is also the page for links shared from the app, `/profile/<id>`, `/review/<id>` and `/list/<id>` ([GameFold#1128](https://github.com/GameFold/GameFold/issues/1128)): GitHub Pages serves it for those paths, and its script shows what the link is with a button to Google Play (EN/ES). It reads no data about the profile, review or list, so nothing private can show.
 
 The legal pages mirror the in-app text in `src/constants/legalContent.ts` (GameFold repo), in English and Spanish. Change both languages, in the app and here, together. The deletion page has no in-app copy, but its two languages change together too (GameFold#829).
 
 ## Android App Links
 
-`/.well-known/assetlinks.json` lets Android open the GameFold app (`com.gamefold.app`) for links to `https://gamefold.app/auth/confirm/…` instead of the browser ([GameFold#183](https://github.com/GameFold/GameFold/issues/183)). It lists the SHA-256 fingerprint of every certificate that signs the app:
+`/.well-known/assetlinks.json` lets Android open the GameFold app (`com.gamefold.app`) for links to `https://gamefold.app/auth/confirm/…` ([GameFold#183](https://github.com/GameFold/GameFold/issues/183)) and to shared profiles, reviews and lists ([GameFold#1128](https://github.com/GameFold/GameFold/issues/1128)) instead of the browser. It lists the SHA-256 fingerprint of every certificate that signs the app:
 
 - Play app signing (Play Console → App integrity → App signing): the builds installed from Play.
 - The EAS upload key: builds installed straight from EAS.

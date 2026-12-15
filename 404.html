@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
   <title>Not found — GameFold</title>
   <meta name="theme-color" content="#090B0F">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -19,16 +20,115 @@
   </div>
 </header>
 
-<main class="error-page">
+<main id="not-found" class="error-page">
   <p class="code">404</p>
   <h1>Page not found</h1>
   <p class="last-updated">That page doesn't exist or has moved.</p>
   <p><a href="/" class="cta">Back to home</a></p>
+  <noscript>
+    <p class="last-updated">Opened a link someone shared from GameFold? Get the app on <a href="https://play.google.com/store/apps/details?id=com.gamefold.app">Google Play</a>.</p>
+  </noscript>
+</main>
+
+<main id="shared" class="confirm-page" hidden>
+  <h1 id="shared-title"></h1>
+  <p id="shared-message"></p>
+  <a id="shared-play" class="cta" href="https://play.google.com/store/apps/details?id=com.gamefold.app"></a>
+  <p class="hint"><a id="shared-open" href="/"></a></p>
+  <p id="shared-desktop" class="hint"></p>
 </main>
 
 <footer class="site-footer">
+  <nav class="footer-nav" aria-label="Secondary">
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="/support.html">Support</a>
+  </nav>
   <p class="copy">&copy; GameFold 2026</p>
 </footer>
+
+<script>
+  // Links shared from the app (GameFold/GameFold#1128): a profile, a review or
+  // a list, https://gamefold.app/profile/<id>, /review/<id> and /list/<id>.
+  // With GameFold installed on Android, a verified App Link opens the app and
+  // this page never loads. Without it, GitHub Pages serves this 404 page, and
+  // this script turns it into one that says what the link is and leads to
+  // Google Play.
+  //
+  // On purpose it reads nothing about the profile, review or list: no name,
+  // no game, no text. A page that shows nothing can't leak a private library
+  // or a suspended, blocked or internal account. See "Shared links are https
+  // on gamefold.app" in the app repo's docs/DECISIONS.md.
+  (function () {
+    'use strict';
+    var match = window.location.pathname.match(/^\/(profile|review|list)\/([^\/]+)\/?$/);
+    if (!match) return;
+
+    var kind = match[1];
+    var id;
+    try {
+      id = decodeURIComponent(match[2]);
+    } catch (e) {
+      return;
+    }
+
+    var COPY = {
+      en: {
+        profile: {
+          title: 'A player on GameFold',
+          message: 'Someone shared a GameFold profile with you. Open it in the GameFold app to see it.'
+        },
+        review: {
+          title: 'A game review on GameFold',
+          message: 'Someone shared a review with you. Open it in the GameFold app to read it.'
+        },
+        list: {
+          title: 'A list of games on GameFold',
+          message: 'Someone shared a list of games with you. Open it in the GameFold app to see it.'
+        },
+        play: 'Get GameFold on Google Play',
+        open: 'Already have GameFold? Open it in the app',
+        desktop: 'On a computer? Open this link on your Android phone.'
+      },
+      es: {
+        profile: {
+          title: 'Un jugador en GameFold',
+          message: 'Alguien te compartió un perfil de GameFold. Ábrelo en la app de GameFold para verlo.'
+        },
+        review: {
+          title: 'Una reseña en GameFold',
+          message: 'Alguien te compartió una reseña. Ábrela en la app de GameFold para leerla.'
+        },
+        list: {
+          title: 'Una lista de juegos en GameFold',
+          message: 'Alguien te compartió una lista de juegos. Ábrela en la app de GameFold para verla.'
+        },
+        play: 'Descárgala en Google Play',
+        open: '¿Ya tienes GameFold? Ábrelo en la app',
+        desktop: '¿Estás en una computadora? Abre este enlace en tu teléfono Android.'
+      }
+    };
+
+    var lang = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+    var text = COPY[lang];
+
+    document.documentElement.lang = lang;
+    document.title = text[kind].title + ' — GameFold';
+    document.getElementById('shared-title').textContent = text[kind].title;
+    document.getElementById('shared-message').textContent = text[kind].message;
+    document.getElementById('shared-play').textContent = text.play;
+    document.getElementById('shared-desktop').textContent = text.desktop;
+
+    // For a build from before these links were App Links: the app's own
+    // scheme opens the same screen. The id is re-encoded, never echoed raw.
+    var open = document.getElementById('shared-open');
+    open.textContent = text.open;
+    open.href = 'gamefold://' + kind + '/' + encodeURIComponent(id);
+
+    document.getElementById('not-found').hidden = true;
+    document.getElementById('shared').hidden = false;
+  })();
+</script>
 
 </body>
 </html>
