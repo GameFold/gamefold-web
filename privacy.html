@@ -32,11 +32,11 @@
   <article class="legal-article">
     <h1 class="page-title">Privacy Policy</h1>
     <p class="lang-switch"><a href="/es/privacy.html" hreflang="es" lang="es">Leer en español</a></p>
-    <p class="last-updated">Last updated: December 12, 2026</p>
+    <p class="last-updated">Last updated: December 14, 2026</p>
 
     <div class="note">
       <strong>Summary</strong>
-      We collect the personal data needed to run GameFold — your email, username, date of birth (to check you are at least 13), and anything you create in the app. If you sign in with Google, we also receive your name and a link to your Google profile picture. Crash reports are on by default, never include your email or username, and you can turn them off; usage analytics are off unless you opt in. You can delete your account at any time; section 7 explains what is removed right away and what expires later.
+      We collect the personal data needed to run GameFold — your email, username, date of birth (to check you are at least 13), and anything you create in the app. If you sign in with Google, we also receive your name and a link to your Google profile picture. If you link your Steam account, we keep your SteamID and the games you choose to import. Crash reports are on by default, never include your email or username, and you can turn them off; usage analytics are off unless you opt in. You can delete your account at any time; section 7 explains what is removed right away and what expires later.
     </div>
 
     <h2>1. Data Controller</h2>
@@ -61,6 +61,12 @@
       <li>Your name and a link to your Google profile picture — Google shares them when you sign in, and they are stored with your account by our authentication provider (Supabase)</li>
     </ul>
 
+    <h3>From Steam (only if you link your Steam account)</h3>
+    <ul>
+      <li>Your SteamID — the number that identifies your Steam account (Steam's 64-bit ID). Steam gives it to us when you sign in with Steam to link your account. We never see your Steam password, and we don't take your Steam name, avatar or friends.</li>
+      <li>Your Steam library, only when you ask to import it — the games you own on Steam and how long you played each one, which Steam shares only if your Steam profile's game details are public. We use them to show you what you can import. We keep only the games you add to your library, marked as coming from that import so you can undo it.</li>
+    </ul>
+
     <h3>User-generated content</h3>
     <ul>
       <li>Game reviews, ratings, and lists you create</li>
@@ -81,7 +87,7 @@
     <h2>3. Legal Basis for Processing</h2>
     <p>Under Ecuador's Organic Law on Personal Data Protection (LOPDP), we process your data on the following legal bases, listed in its art. 7:</p>
     <ul>
-      <li><strong>Contract performance</strong> (art. 7.5 LOPDP): Account data and user-generated content are necessary to provide the service you signed up for.</li>
+      <li><strong>Contract performance</strong> (art. 7.5 LOPDP): Account data and user-generated content are necessary to provide the service you signed up for. If you link your Steam account, your SteamID and the Steam library you ask to import are necessary for that feature.</li>
       <li><strong>Consent</strong> (art. 7.1 LOPDP): Usage analytics (PostHog) are only active if you opt in. You may withdraw consent at any time in Settings without affecting the core service.</li>
       <li><strong>Legitimate interest</strong> (art. 7.8 LOPDP): Crash and error reports (Sentry) without personal identifiers, to keep the app stable; push notifications about activity on your account, such as a new follower or a like on your review or list, with your device's push token and the installation identifier Google's Firebase SDK creates on Android; basic security measures and abuse prevention. You can turn crash reports and push notifications off at any time in Settings.</li>
     </ul>
@@ -91,6 +97,7 @@
     <p>We use your data to:</p>
     <ul>
       <li>Provide and maintain the GameFold service (account, reviews, lists, social features)</li>
+      <li>Import your Steam library into GameFold when you ask for it (only if you link your Steam account)</li>
       <li>Authenticate you and protect your account</li>
       <li>Enforce the minimum age of 13</li>
       <li>Fix crashes and errors (unless you turn crash reports off)</li>
@@ -102,11 +109,13 @@
     <h2>5. Third-Party Services</h2>
     <p>We use the following third-party services, each with their own privacy policies:</p>
     <ul>
-      <li><strong>Supabase</strong> (database &amp; authentication) — your account data and content are stored on Supabase infrastructure. Servers located in the EU/US depending on project configuration.</li>
+      <li><strong>Supabase</strong> (database &amp; authentication) — your account data and content are stored on Supabase infrastructure, on servers in the United States.</li>
       <li><strong>PostHog</strong> (product analytics) — receives usage events linked to a random account ID, never your email. Only active if you opt in. Privacy: <a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a></li>
       <li><strong>Sentry</strong> (error tracking) — receives crash and error reports without personal identifiers. On by default; you can turn it off in Settings. Privacy: <a href="https://sentry.io/privacy" target="_blank" rel="noopener">sentry.io/privacy</a></li>
       <li><strong>RAWG API</strong> (game data) — we query game information on your behalf; no personal data is shared with RAWG.</li>
       <li><strong>Google Sign-In</strong> (optional authentication) — if you choose to sign in with Google, Google's privacy policy applies to the authentication flow.</li>
+      <li><strong>Steam</strong> (Valve; optional, to link your Steam account and import your library) — you sign in with Steam on Steam's own page, and Steam gives us only your SteamID. When you ask to import your library, we ask Steam for the games you own, using your SteamID. What we keep from Steam is stored with your account on Supabase's servers in the United States. Privacy: <a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener">store.steampowered.com/privacy_agreement</a></li>
+      <li><strong>Wikidata</strong> (game matching, only when you import from Steam) — we look up the number Steam gives each of your games (not your SteamID) to find the same game in GameFold; no personal data is shared with Wikidata.</li>
       <li><strong>Expo</strong> (push notification delivery) — if notifications from GameFold are enabled on your device, each one goes through Expo's push service to reach your device, along with your device's push token. A notification can include the name of the player who followed you or liked your review or list, the game or list name, and internal IDs the app uses to open the right screen. Privacy: <a href="https://expo.dev/privacy" target="_blank" rel="noopener">expo.dev/privacy</a></li>
       <li><strong>Google Firebase Cloud Messaging</strong> (notification delivery on Android) — Google delivers notifications to Android devices. To receive them, Google's Firebase SDK in the app creates an identifier for your app installation. Privacy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
     </ul>
@@ -127,6 +136,7 @@
       <li><strong>Analytics data</strong>: Linked only to a random account ID (pseudonymous). Individual event data is not retained beyond 90 days.</li>
       <li><strong>Error logs</strong>: Retained for up to 30 days in Sentry, then automatically purged.</li>
       <li><strong>Push notification tokens</strong>: Cleared upon sign-out or account deletion, and when you turn off GameFold's notifications in your device's settings (the next time you open the app).</li>
+      <li><strong>Steam link</strong> (your SteamID): Kept until you unlink your Steam account or delete your GameFold account. The games you imported stay in your library like any other game, until you remove them, undo the import, or delete your account.</li>
     </ul>
     <p>When you delete your account, your account data and content are permanently removed from our database right away. Copies in our database provider's encrypted backups disappear as those backups rotate. Usage analytics and error logs are not removed with your account; they expire under the retention periods above. See our <a href="/delete-account.html">account deletion page</a> for details.</p>
 
@@ -136,6 +146,7 @@
       <li><strong>Access</strong> — View your data directly in the app (profile, reviews, lists, settings).</li>
       <li><strong>Rectification and update</strong> — Edit your profile, reviews, and lists at any time.</li>
       <li><strong>Deletion</strong> — <a href="/delete-account.html">Delete your account permanently</a> from Settings. Your data is deleted as described in section 7.</li>
+      <li><strong>Unlink Steam</strong> — Unlink your Steam account at any time in Settings. Unlinking deletes your SteamID from our database.</li>
       <li><strong>Data portability</strong> — Request an export of your data by contacting us.</li>
       <li><strong>Withdraw consent / opt out</strong> — Turn off usage analytics or crash reports at any time in Settings &gt; Privacy &amp; Safety.</li>
       <li><strong>Suspension of processing</strong> — Contact us to request that we suspend processing.</li>

@@ -230,6 +230,11 @@ a:hover {
   margin-bottom: 0.4rem;
 }
 
+/* A long link, like Steam's privacy page, breaks onto the next line instead of running past the edge of a phone (GameFold#1148). */
+.legal-article a {
+  overflow-wrap: anywhere;
+}
+
 .legal-article strong,
 .legal-article b {
   color: var(--text);
