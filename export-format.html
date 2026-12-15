@@ -32,7 +32,7 @@
   <article class="legal-article">
     <h1 class="page-title">Your data export, column by column</h1>
     <p class="lang-switch"><a href="/es/export-format.html" hreflang="es" lang="es">Leer en español</a></p>
-    <p class="last-updated">Format version 1 · Last updated: December 14, 2026</p>
+    <p class="last-updated">Format version 2 · Last updated: December 15, 2026</p>
 
     <p>In the app, <strong>Settings &gt; Privacy &amp; Safety &gt; Export your data</strong> gives you two files with your own data and nobody else's. This page says what each one carries, so you, a spreadsheet or another service can read them.</p>
 
@@ -68,7 +68,9 @@
           <tr><td><code>rawg_id</code></td><td>integer or empty</td><td></td></tr>
           <tr><td><code>igdb_id</code></td><td>integer or empty</td><td></td></tr>
           <tr><td><code>steam_app_id</code></td><td>integer or empty</td><td></td></tr>
-          <tr><td><code>status</code></td><td>one of six words</td><td><code>wishlist</code> (want to play), <code>playing</code>, <code>paused</code>, <code>dropped</code>, <code>finished</code>, <code>gg</code> (played a game with no end)</td></tr>
+          <tr><td><code>status</code></td><td>one of four words</td><td><code>wishlist</code> (want to play), <code>playing</code>, <code>paused</code>, <code>played</code></td></tr>
+          <tr><td><code>played_reason</code></td><td>one of four words or empty</td><td>How a played game ended, there exactly when <code>status</code> is <code>played</code>: <code>finished</code> (you reached the end), <code>enough</code> (you got what you wanted from it, whether it has an end or not), <code>not_for_me</code> (you left it because you didn't like it), <code>neutral</code> (nothing more to say)</td></tr>
+          <tr><td><code>has_finished</code></td><td><code>true</code> or <code>false</code></td><td>You reached the end; also <code>true</code> on a game you are playing again</td></tr>
           <tr><td><code>rating</code></td><td>number or empty</td><td>Stars, 0 to 5 with one decimal (the app gives half stars)</td></tr>
           <tr><td><code>hours_played</code></td><td>whole number or empty</td><td>Hours you say you played, 0 to 99999</td></tr>
           <tr><td><code>completion</code></td><td>one of two words or empty</td><td><code>hundred_percent</code> (100&nbsp;%) or <code>platinum</code>; platinum outranks 100&nbsp;%</td></tr>
@@ -86,7 +88,7 @@
     <p>One object, with these keys:</p>
     <ul>
       <li><strong><code>format</code></strong>: always <code>"gamefold-export"</code>.</li>
-      <li><strong><code>format_version</code></strong>: the version of this page, now <code>1</code>.</li>
+      <li><strong><code>format_version</code></strong>: the version of this page, now <code>2</code>.</li>
       <li><strong><code>format_docs</code></strong>: the address of this page.</li>
       <li><strong><code>exported_at</code></strong>: when you exported, ISO 8601.</li>
       <li><strong><code>library</code></strong>: one object per game, with the same fields and values as the CSV columns. Empty is <code>null</code>.</li>
@@ -99,6 +101,7 @@
     <ul>
       <li>A new field or column is added at the end, and the version stays: a reader ignores what it doesn't know.</li>
       <li>Renaming, removing or changing what a field means raises <code>format_version</code>, and this page says what changed.</li>
+      <li><strong>Version 2</strong> (December 15, 2026): a game is in one of four states, and a played game says how it ended. <code>status</code> went from six words to four; <code>played_reason</code> and <code>has_finished</code> come right after it. Version 1's <code>finished</code> is now <code>played</code> + <code>finished</code>, <code>gg</code> is <code>played</code> + <code>enough</code>, and <code>dropped</code> is <code>played</code> + <code>not_for_me</code>.</li>
     </ul>
 
     <h2>Questions</h2>

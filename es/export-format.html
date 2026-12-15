@@ -32,7 +32,7 @@
   <article class="legal-article">
     <h1 class="page-title">Tu exportación, columna por columna</h1>
     <p class="lang-switch"><a href="/export-format.html" hreflang="en" lang="en">Read in English</a></p>
-    <p class="last-updated">Versión del formato 1 · Última actualización: 14 de diciembre de 2026</p>
+    <p class="last-updated">Versión del formato 2 · Última actualización: 15 de diciembre de 2026</p>
 
     <p>En la app, <strong>Configuración &gt; Privacidad y seguridad &gt; Exportar tus datos</strong> te da dos archivos con tus datos y los de nadie más. Esta página explica qué lleva cada uno, para que tú, una hoja de cálculo u otro servicio los puedan leer.</p>
 
@@ -68,7 +68,9 @@
           <tr><td><code>rawg_id</code></td><td>entero o vacío</td><td></td></tr>
           <tr><td><code>igdb_id</code></td><td>entero o vacío</td><td></td></tr>
           <tr><td><code>steam_app_id</code></td><td>entero o vacío</td><td></td></tr>
-          <tr><td><code>status</code></td><td>una de seis palabras</td><td><code>wishlist</code> (quiero jugarlo), <code>playing</code> (jugando), <code>paused</code> (en pausa), <code>dropped</code> (abandonado), <code>finished</code> (terminado), <code>gg</code> (jugué un juego sin final)</td></tr>
+          <tr><td><code>status</code></td><td>una de cuatro palabras</td><td><code>wishlist</code> (quiero jugarlo), <code>playing</code> (jugando), <code>paused</code> (en pausa), <code>played</code> (jugado)</td></tr>
+          <tr><td><code>played_reason</code></td><td>una de cuatro palabras o vacío</td><td>Cómo te fue con un juego jugado; está justo cuando <code>status</code> es <code>played</code>: <code>finished</code> (lo terminé: llegaste al final), <code>enough</code> (tuve suficiente: te dio lo que buscabas, tenga final o no), <code>not_for_me</code> (no era para mí: lo dejaste porque no te gustó), <code>neutral</code> (solo lo jugué: nada más que decir)</td></tr>
+          <tr><td><code>has_finished</code></td><td><code>true</code> o <code>false</code></td><td>Llegaste al final; también <code>true</code> en un juego que estás jugando otra vez</td></tr>
           <tr><td><code>rating</code></td><td>número o vacío</td><td>Estrellas, de 0 a 5 con un decimal (la app da medias estrellas)</td></tr>
           <tr><td><code>hours_played</code></td><td>número entero o vacío</td><td>Las horas que dices haber jugado, de 0 a 99999</td></tr>
           <tr><td><code>completion</code></td><td>una de dos palabras o vacío</td><td><code>hundred_percent</code> (100&nbsp;%) o <code>platinum</code> (platino); el platino está por encima del 100&nbsp;%</td></tr>
@@ -86,7 +88,7 @@
     <p>Un objeto, con estas claves:</p>
     <ul>
       <li><strong><code>format</code></strong>: siempre <code>"gamefold-export"</code>.</li>
-      <li><strong><code>format_version</code></strong>: la versión de esta página, hoy <code>1</code>.</li>
+      <li><strong><code>format_version</code></strong>: la versión de esta página, hoy <code>2</code>.</li>
       <li><strong><code>format_docs</code></strong>: la dirección de esta página (en inglés).</li>
       <li><strong><code>exported_at</code></strong>: cuándo exportaste, ISO 8601.</li>
       <li><strong><code>library</code></strong>: un objeto por juego, con los mismos campos y valores que las columnas del CSV. Lo vacío es <code>null</code>.</li>
@@ -99,6 +101,7 @@
     <ul>
       <li>Un campo o una columna nueva se agrega al final y la versión no cambia: quien lee ignora lo que no conoce.</li>
       <li>Cambiar el nombre de un campo, quitarlo o cambiar lo que significa sube <code>format_version</code>, y esta página dice qué cambió.</li>
+      <li><strong>Versión 2</strong> (15 de diciembre de 2026): un juego está en uno de cuatro estados, y uno jugado dice cómo te fue. <code>status</code> pasó de seis palabras a cuatro; <code>played_reason</code> y <code>has_finished</code> van justo después. El <code>finished</code> de la versión 1 ahora es <code>played</code> + <code>finished</code>, <code>gg</code> es <code>played</code> + <code>enough</code> y <code>dropped</code> es <code>played</code> + <code>not_for_me</code>.</li>
     </ul>
 
     <h2>Preguntas</h2>
