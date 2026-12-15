@@ -241,6 +241,42 @@ a:hover {
   font-weight: 600;
 }
 
+/* The export format's tables (GameFold#1142): a wide table scrolls inside its box instead of widening the page on a phone. */
+.table-scroll {
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+}
+
+.legal-article table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.legal-article th,
+.legal-article td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--bg-elevated);
+}
+
+.legal-article th {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.legal-article code {
+  overflow-wrap: anywhere;
+}
+
+/* A field name stays whole; the table scrolls if it must. */
+.legal-article td:first-child code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
 .note {
   background: var(--bg-elevated);
   border-left: 3px solid var(--accent);

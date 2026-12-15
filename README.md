@@ -13,6 +13,7 @@ Static site served via GitHub Pages at `gamefold.app`.
 - `/delete-account.html` — Public account deletion instructions (required by Google Play)
 - `/es/delete-account.html` — Spanish version of the deletion page, linked both ways
 - `/support.html` — Support & FAQ
+- `/export-format.html`, `/es/export-format.html` — What the files of the app's Export your data carry, column by column ([GameFold#1142](https://github.com/GameFold/GameFold/issues/1142)). The app links here; it is the public copy of `docs/DATA_EXPORT.md` in the app repo, and the three change together.
 - `/auth/confirm/` — Sign-up email confirmation (EN/ES). The app's confirmation email links here with a one-time `token_hash`; the page verifies it with Supabase when the user taps the button. Not indexed. See [GameFold#164](https://github.com/GameFold/GameFold/issues/164) and the "Auth emails" section of `docs/SECURITY.md` in the app repo.
 - `/404.html` — Not-found page. It is also the page for links shared from the app, `/profile/<id>`, `/review/<id>` and `/list/<id>` ([GameFold#1128](https://github.com/GameFold/GameFold/issues/1128)): GitHub Pages serves it for those paths, and its script shows what the link is with a button to Google Play (EN/ES). It reads no data about the profile, review or list, so nothing private can show.
 
