@@ -32,11 +32,11 @@
   <article class="legal-article">
     <h1 class="page-title">Política de Privacidad</h1>
     <p class="lang-switch"><a href="/privacy.html" hreflang="en" lang="en">Read in English</a></p>
-    <p class="last-updated">Última actualización: 12 de diciembre de 2026</p>
+    <p class="last-updated">Última actualización: 14 de diciembre de 2026</p>
 
     <div class="note">
       <strong>Resumen</strong>
-      Recopilamos los datos personales necesarios para que GameFold funcione: tu correo, tu nombre de usuario, tu fecha de nacimiento (para comprobar que tienes al menos 13 años) y todo lo que creas en la app. Si inicias sesión con Google, también recibimos tu nombre y un enlace a tu foto de perfil de Google. Los informes de fallos están activados por defecto, nunca incluyen tu correo ni tu nombre de usuario, y puedes desactivarlos; la analítica de uso está desactivada salvo que la actives. Puedes eliminar tu cuenta en cualquier momento; en la sección 7 se explica qué se elimina de inmediato y qué caduca después.
+      Recopilamos los datos personales necesarios para que GameFold funcione: tu correo, tu nombre de usuario, tu fecha de nacimiento (para comprobar que tienes al menos 13 años) y todo lo que creas en la app. Si inicias sesión con Google, también recibimos tu nombre y un enlace a tu foto de perfil de Google. Si vinculas tu cuenta de Steam, guardamos tu SteamID y los juegos que eliges importar. Los informes de fallos están activados por defecto, nunca incluyen tu correo ni tu nombre de usuario, y puedes desactivarlos; la analítica de uso está desactivada salvo que la actives. Puedes eliminar tu cuenta en cualquier momento; en la sección 7 se explica qué se elimina de inmediato y qué caduca después.
     </div>
 
     <h2>1. Responsable del tratamiento</h2>
@@ -61,6 +61,12 @@
       <li>Tu nombre y un enlace a tu foto de perfil de Google: Google los comparte cuando inicias sesión, y nuestro proveedor de autenticación (Supabase) los guarda con tu cuenta</li>
     </ul>
 
+    <h3>De Steam (solo si vinculas tu cuenta de Steam)</h3>
+    <ul>
+      <li>Tu SteamID: el número que identifica tu cuenta de Steam (el ID de 64 bits de Steam). Steam nos lo da cuando inicias sesión con Steam para vincular tu cuenta. Nunca vemos tu contraseña de Steam, y no tomamos tu nombre, tu avatar ni tus amigos de Steam.</li>
+      <li>Tu biblioteca de Steam, solo cuando pides importarla: los juegos que tienes en Steam y cuánto tiempo jugaste cada uno, que Steam comparte solo si los detalles de juego de tu perfil de Steam son públicos. Los usamos para mostrarte lo que puedes importar. Solo guardamos los juegos que agregas a tu biblioteca, marcados como parte de esa importación para que puedas deshacerla.</li>
+    </ul>
+
     <h3>Contenido que generas</h3>
     <ul>
       <li>Las reseñas, calificaciones y listas que creas</li>
@@ -81,7 +87,7 @@
     <h2>3. Base legal del tratamiento</h2>
     <p>Conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP), tratamos tus datos con estas bases legales, que recoge su art. 7:</p>
     <ul>
-      <li><strong>Ejecución de un contrato</strong> (art. 7.5 LOPDP): los datos de la cuenta y el contenido que generas son necesarios para darte el servicio en el que te registraste.</li>
+      <li><strong>Ejecución de un contrato</strong> (art. 7.5 LOPDP): los datos de la cuenta y el contenido que generas son necesarios para darte el servicio en el que te registraste. Si vinculas tu cuenta de Steam, tu SteamID y la biblioteca de Steam que pides importar son necesarios para esa función.</li>
       <li><strong>Consentimiento</strong> (art. 7.1 LOPDP): la analítica de uso (PostHog) solo funciona si la activas. Puedes retirar tu consentimiento en cualquier momento en Configuración, sin que eso afecte al servicio principal.</li>
       <li><strong>Interés legítimo</strong> (art. 7.8 LOPDP): los informes de fallos y errores (Sentry), sin identificadores personales, para mantener la app estable; las notificaciones push sobre la actividad de tu cuenta, como un nuevo seguidor o un me gusta en tu reseña o tu lista, con el token de notificaciones push de tu dispositivo y el identificador de instalación que crea el SDK de Firebase de Google en Android; y las medidas básicas de seguridad y de prevención de abusos. Puedes desactivar los informes de fallos y las notificaciones push en cualquier momento en Configuración.</li>
     </ul>
@@ -91,6 +97,7 @@
     <p>Usamos tus datos para:</p>
     <ul>
       <li>Ofrecer y mantener el servicio de GameFold (cuenta, reseñas, listas, funciones sociales)</li>
+      <li>Importar tu biblioteca de Steam a GameFold cuando nos lo pides (solo si vinculas tu cuenta de Steam)</li>
       <li>Autenticarte y proteger tu cuenta</li>
       <li>Aplicar la edad mínima de 13 años</li>
       <li>Corregir fallos y errores (salvo que desactives los informes de fallos)</li>
@@ -102,11 +109,13 @@
     <h2>5. Servicios de terceros</h2>
     <p>Usamos los siguientes servicios de terceros, cada uno con su propia política de privacidad:</p>
     <ul>
-      <li><strong>Supabase</strong> (base de datos y autenticación): tus datos de cuenta y tu contenido se guardan en la infraestructura de Supabase. Los servidores están en la UE o en EE. UU., según la configuración del proyecto.</li>
+      <li><strong>Supabase</strong> (base de datos y autenticación): tus datos de cuenta y tu contenido se guardan en la infraestructura de Supabase, en servidores en Estados Unidos.</li>
       <li><strong>PostHog</strong> (analítica de producto): recibe eventos de uso vinculados a un ID de cuenta aleatorio, nunca tu correo. Solo funciona si lo activas. Privacidad: <a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a></li>
       <li><strong>Sentry</strong> (seguimiento de errores): recibe informes de fallos y errores sin identificadores personales. Está activado por defecto; puedes desactivarlo en Configuración. Privacidad: <a href="https://sentry.io/privacy" target="_blank" rel="noopener">sentry.io/privacy</a></li>
       <li><strong>RAWG API</strong> (datos de juegos): consultamos información de juegos por ti; no compartimos datos personales con RAWG.</li>
       <li><strong>Inicio de sesión con Google</strong> (autenticación opcional): si eliges iniciar sesión con Google, al proceso de autenticación se aplica la política de privacidad de Google.</li>
+      <li><strong>Steam</strong> (Valve; opcional, para vincular tu cuenta de Steam e importar tu biblioteca): inicias sesión con Steam en la propia página de Steam, y Steam solo nos da tu SteamID. Cuando pides importar tu biblioteca, le pedimos a Steam los juegos que tienes, con tu SteamID. Lo que conservamos de Steam se guarda con tu cuenta en los servidores de Supabase en Estados Unidos. Privacidad: <a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener">store.steampowered.com/privacy_agreement</a></li>
+      <li><strong>Wikidata</strong> (emparejar juegos, solo cuando importas desde Steam): buscamos el número que Steam le da a cada uno de tus juegos (no tu SteamID) para encontrar el mismo juego en GameFold; no compartimos datos personales con Wikidata.</li>
       <li><strong>Expo</strong> (envío de notificaciones push): si las notificaciones de GameFold están activadas en tu dispositivo, cada una pasa por el servicio push de Expo para llegar a tu dispositivo, junto con su token de notificaciones push. Una notificación puede incluir el nombre del jugador que te siguió o al que le gustó tu reseña o tu lista, el nombre del juego o de la lista, e identificadores internos que la app usa para abrir la pantalla correcta. Privacidad: <a href="https://expo.dev/privacy" target="_blank" rel="noopener">expo.dev/privacy</a></li>
       <li><strong>Google Firebase Cloud Messaging</strong> (entrega de notificaciones en Android): Google entrega las notificaciones en los dispositivos Android. Para recibirlas, el SDK de Firebase de Google que usa la app crea un identificador de tu instalación de la app. Privacidad: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
     </ul>
@@ -127,6 +136,7 @@
       <li><strong>Datos de analítica</strong>: vinculados solo a un ID de cuenta aleatorio (seudonimizados). Los datos de cada evento no se conservan más de 90 días.</li>
       <li><strong>Registros de errores</strong>: se conservan hasta 30 días en Sentry y luego se eliminan automáticamente.</li>
       <li><strong>Tokens de notificaciones push</strong>: se borran al cerrar sesión o al eliminar la cuenta, y cuando desactivas las notificaciones de GameFold en los ajustes de tu dispositivo (la próxima vez que abres la app).</li>
+      <li><strong>Vínculo con Steam</strong> (tu SteamID): se conserva hasta que desvinculas tu cuenta de Steam o eliminas tu cuenta de GameFold. Los juegos que importaste quedan en tu biblioteca como cualquier otro, hasta que los quitas, deshaces la importación o eliminas tu cuenta.</li>
     </ul>
     <p>Cuando eliminas tu cuenta, los datos de tu cuenta y tu contenido se eliminan de nuestra base de datos de forma permanente y de inmediato. En las copias de seguridad cifradas de nuestro proveedor de base de datos, desaparecen a medida que esas copias se renuevan. La analítica de uso y los registros de errores no se eliminan con tu cuenta; caducan según los plazos de conservación indicados arriba. Consulta los detalles en nuestra <a href="/es/delete-account.html">página de eliminación de cuenta</a>.</p>
 
@@ -136,6 +146,7 @@
       <li><strong>Acceso</strong>: consulta tus datos directamente en la app (perfil, reseñas, listas, configuración).</li>
       <li><strong>Rectificación y actualización</strong>: edita tu perfil, tus reseñas y tus listas cuando quieras.</li>
       <li><strong>Eliminación</strong>: <a href="/es/delete-account.html">elimina tu cuenta de forma permanente</a> desde Configuración. Tus datos se eliminan como se describe en la sección 7.</li>
+      <li><strong>Desvincular Steam</strong>: desvincula tu cuenta de Steam cuando quieras en Configuración. Al desvincularla, borramos tu SteamID de nuestra base de datos.</li>
       <li><strong>Portabilidad de los datos</strong>: escríbenos para pedir una exportación de tus datos.</li>
       <li><strong>Retirar el consentimiento o darte de baja</strong>: desactiva la analítica de uso o los informes de fallos en cualquier momento en Configuración &gt; Privacidad y seguridad.</li>
       <li><strong>Suspensión del tratamiento</strong>: escríbenos para pedir que suspendamos el tratamiento.</li>
