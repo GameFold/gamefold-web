@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formato de la exportación de GameFold</title>
+  <meta name="description" content="Qué llevan los archivos de Exportar tus datos en GameFold, columna por columna: el CSV de la biblioteca y el JSON con la biblioteca, las reseñas y las listas.">
+  <meta name="theme-color" content="#090B0F">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="alternate" hreflang="en" href="https://gamefold.app/export-format.html">
+  <link rel="alternate" hreflang="es" href="https://gamefold.app/es/export-format.html">
+  <link rel="alternate" hreflang="x-default" href="https://gamefold.app/export-format.html">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon.png" alt="Logo de GameFold">
+      <span>GameFold</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="/support.html">Soporte</a>
+      <a href="/es/privacy.html">Privacidad</a>
+      <a href="/es/terms.html">Términos</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <article class="legal-article">
+    <h1 class="page-title">Tu exportación, columna por columna</h1>
+    <p class="lang-switch"><a href="/export-format.html" hreflang="en" lang="en">Read in English</a></p>
+    <p class="last-updated">Versión del formato 1 · Última actualización: 14 de diciembre de 2026</p>
+
+    <p>En la app, <strong>Configuración &gt; Privacidad y seguridad &gt; Exportar tus datos</strong> te da dos archivos con tus datos y los de nadie más. Esta página explica qué lleva cada uno, para que tú, una hoja de cálculo u otro servicio los puedan leer.</p>
+
+    <h2>Los dos archivos</h2>
+    <ul>
+      <li><strong><code>gamefold-library-AAAA-MM-DD.csv</code></strong>: tu biblioteca, una fila por juego.</li>
+      <li><strong><code>gamefold-data-AAAA-MM-DD.json</code></strong>: tu biblioteca, tus reseñas y tus listas con sus juegos.</li>
+    </ul>
+    <p>La fecha es el día en que exportaste. Un juego oculto en las vistas de la app sigue en tus archivos: sigue siendo tuyo.</p>
+
+    <h2 id="naming-a-game">Cómo se nombra un juego</h2>
+    <p>Cada fila nombra su juego de la misma forma, para que otro servicio lo pueda encontrar. Los nombres de los campos van en inglés, igual en los dos idiomas:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Campo</th><th>Tipo</th><th>Qué es</th></tr></thead>
+        <tbody>
+          <tr><td><code>title</code></td><td>texto</td><td>El título como lo viste al agregar el juego</td></tr>
+          <tr><td><code>rawg_id</code></td><td>entero o vacío</td><td>El id del juego en RAWG (<code>rawg.io/games/&lt;id&gt;</code>)</td></tr>
+          <tr><td><code>igdb_id</code></td><td>entero o vacío</td><td>El id del juego en IGDB</td></tr>
+          <tr><td><code>steam_app_id</code></td><td>entero o vacío</td><td>El app id del juego en Steam (<code>store.steampowered.com/app/&lt;id&gt;</code>), cuando lo conocemos</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Todo juego trae al menos uno de los tres ids. Para encontrar un juego, usa primero el app id de Steam, después el id de RAWG, después el de IGDB y al final el título.</p>
+
+    <h2>El CSV de la biblioteca</h2>
+    <p>CSV estándar (<a href="https://www.rfc-editor.org/rfc/rfc4180" target="_blank" rel="noopener">RFC 4180</a>): UTF-8 con marca de orden de bytes, para que las hojas de cálculo lean bien las tildes; comas entre campos; una fila de encabezado; saltos de línea CRLF. Un campo con una coma, una comilla doble o un salto de línea va entre comillas dobles, y cada comilla doble va duplicada. Un campo vacío quiere decir «no lo dijiste». Las columnas, en este orden:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Columna</th><th>Tipo</th><th>Valores</th></tr></thead>
+        <tbody>
+          <tr><td><code>title</code></td><td>texto</td><td>Mira <a href="#naming-a-game">Cómo se nombra un juego</a></td></tr>
+          <tr><td><code>rawg_id</code></td><td>entero o vacío</td><td></td></tr>
+          <tr><td><code>igdb_id</code></td><td>entero o vacío</td><td></td></tr>
+          <tr><td><code>steam_app_id</code></td><td>entero o vacío</td><td></td></tr>
+          <tr><td><code>status</code></td><td>una de seis palabras</td><td><code>wishlist</code> (quiero jugarlo), <code>playing</code> (jugando), <code>paused</code> (en pausa), <code>dropped</code> (abandonado), <code>finished</code> (terminado), <code>gg</code> (jugué un juego sin final)</td></tr>
+          <tr><td><code>rating</code></td><td>número o vacío</td><td>Estrellas, de 0 a 5 con un decimal (la app da medias estrellas)</td></tr>
+          <tr><td><code>hours_played</code></td><td>número entero o vacío</td><td>Las horas que dices haber jugado, de 0 a 99999</td></tr>
+          <tr><td><code>completion</code></td><td>una de dos palabras o vacío</td><td><code>hundred_percent</code> (100&nbsp;%) o <code>platinum</code> (platino); el platino está por encima del 100&nbsp;%</td></tr>
+          <tr><td><code>started_at</code></td><td>fecha y hora o vacío</td><td>Cuándo lo empezaste; ISO 8601 con su desfase (<code>2026-12-14T15:04:05.123+00:00</code>)</td></tr>
+          <tr><td><code>finished_at</code></td><td>fecha y hora o vacío</td><td>Cuándo lo terminaste; ISO 8601</td></tr>
+          <tr><td><code>added_at</code></td><td>fecha y hora</td><td>Cuándo entró a tu biblioteca; ISO 8601</td></tr>
+          <tr><td><code>updated_at</code></td><td>fecha y hora</td><td>El último cambio de la fila; ISO 8601</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Las horas y la marca de completado son lo que declaraste en la app.</p>
+    <p>Los títulos van tal como están guardados. Si un título empieza con <code>=</code>, <code>+</code>, <code>-</code> o <code>@</code>, una hoja de cálculo puede leer la celda como una fórmula: si un título se ve raro, desactiva las fórmulas al importar el archivo.</p>
+
+    <h2>El JSON</h2>
+    <p>Un objeto, con estas claves:</p>
+    <ul>
+      <li><strong><code>format</code></strong>: siempre <code>"gamefold-export"</code>.</li>
+      <li><strong><code>format_version</code></strong>: la versión de esta página, hoy <code>1</code>.</li>
+      <li><strong><code>format_docs</code></strong>: la dirección de esta página (en inglés).</li>
+      <li><strong><code>exported_at</code></strong>: cuándo exportaste, ISO 8601.</li>
+      <li><strong><code>library</code></strong>: un objeto por juego, con los mismos campos y valores que las columnas del CSV. Lo vacío es <code>null</code>.</li>
+      <li><strong><code>reviews</code></strong>: un objeto por reseña, de la más antigua a la más nueva: los <a href="#naming-a-game">campos del juego</a>, <code>rating</code> (de 0.5 a 5, o <code>null</code> en una reseña sin estrellas), <code>review_title</code>, <code>text</code>, <code>is_spoiler</code> (true o false), <code>play_time_hours</code>, <code>platform</code> (como la escribiste), <code>created_at</code>, <code>updated_at</code>.</li>
+      <li><strong><code>lists</code></strong>: un objeto por lista, de la más antigua a la más nueva: <code>name</code>, <code>description</code>, <code>is_public</code>, <code>is_ranked</code> (el orden es un ranking), <code>created_at</code>, <code>updated_at</code> y <code>games</code>, en el orden de la lista: los <a href="#naming-a-game">campos del juego</a>, <code>position</code> (0 es el primero), <code>note</code>, <code>added_at</code>.</li>
+    </ul>
+    <p>Tu diario se arma con las fechas de tu biblioteca y con tus reseñas, que ya van en el archivo. Los «me gusta» y los comentarios son acciones de otros jugadores, así que no van.</p>
+
+    <h2>Cuando el formato cambia</h2>
+    <ul>
+      <li>Un campo o una columna nueva se agrega al final y la versión no cambia: quien lee ignora lo que no conoce.</li>
+      <li>Cambiar el nombre de un campo, quitarlo o cambiar lo que significa sube <code>format_version</code>, y esta página dice qué cambió.</li>
+    </ul>
+
+    <h2>Preguntas</h2>
+    <p>Esta exportación es la forma de ejercer tu derecho a la portabilidad de los datos según la LOPDP del Ecuador (art. 17). Si quieres que enviemos tus datos directo a otro servicio, o necesitas algo que no va en los archivos, escríbenos a <a href="mailto:privacy@gamefold.app">privacy@gamefold.app</a>. Mira también nuestra <a href="/es/privacy.html">Política de Privacidad</a>.</p>
+
+    <a href="/" class="back-link">← Volver al inicio</a>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <nav class="footer-nav" aria-label="Secundaria">
+    <a href="/es/privacy.html">Política de Privacidad</a>
+    <a href="/es/terms.html">Términos de Servicio</a>
+    <a href="/es/delete-account.html">Eliminar mi cuenta</a>
+    <a href="/support.html">Soporte</a>
+  </nav>
+  <p class="copy">&copy; GameFold 2026. Hecho en Ecuador.</p>
+</footer>
+
+</body>
+</html>

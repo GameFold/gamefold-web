@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameFold data export format</title>
+  <meta name="description" content="What the files from Export your data in GameFold carry, column by column: the library CSV and the JSON with the library, reviews and lists.">
+  <meta name="theme-color" content="#090B0F">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="alternate" hreflang="en" href="https://gamefold.app/export-format.html">
+  <link rel="alternate" hreflang="es" href="https://gamefold.app/es/export-format.html">
+  <link rel="alternate" hreflang="x-default" href="https://gamefold.app/export-format.html">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon.png" alt="GameFold logo">
+      <span>GameFold</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/support.html">Support</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <article class="legal-article">
+    <h1 class="page-title">Your data export, column by column</h1>
+    <p class="lang-switch"><a href="/es/export-format.html" hreflang="es" lang="es">Leer en español</a></p>
+    <p class="last-updated">Format version 1 · Last updated: December 14, 2026</p>
+
+    <p>In the app, <strong>Settings &gt; Privacy &amp; Safety &gt; Export your data</strong> gives you two files with your own data and nobody else's. This page says what each one carries, so you, a spreadsheet or another service can read them.</p>
+
+    <h2>The two files</h2>
+    <ul>
+      <li><strong><code>gamefold-library-YYYY-MM-DD.csv</code></strong>: your library, one row per game.</li>
+      <li><strong><code>gamefold-data-YYYY-MM-DD.json</code></strong>: your library, your reviews, and your lists with their games.</li>
+    </ul>
+    <p>The date is the day you exported. A game hidden from the app's views is still in your files: it is still yours.</p>
+
+    <h2 id="naming-a-game">How a game is named</h2>
+    <p>Every row names its game the same way, so another service can find it:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>title</code></td><td>text</td><td>The title as you saw it when you added the game</td></tr>
+          <tr><td><code>rawg_id</code></td><td>integer or empty</td><td>The game's id at RAWG (<code>rawg.io/games/&lt;id&gt;</code>)</td></tr>
+          <tr><td><code>igdb_id</code></td><td>integer or empty</td><td>The game's id at IGDB</td></tr>
+          <tr><td><code>steam_app_id</code></td><td>integer or empty</td><td>The game's Steam app id (<code>store.steampowered.com/app/&lt;id&gt;</code>), when we know it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Every game has at least one of the three ids. To match a game, use the Steam app id first, then the RAWG id, then the IGDB id, then the title.</p>
+
+    <h2>The library CSV</h2>
+    <p>Standard CSV (<a href="https://www.rfc-editor.org/rfc/rfc4180" target="_blank" rel="noopener">RFC 4180</a>): UTF-8 with a byte order mark, so spreadsheets read accents right; commas between fields; a header row; CRLF line ends. A field with a comma, a double quote or a line break is wrapped in double quotes, with each double quote doubled. An empty field means "not said". The columns, in this order:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Column</th><th>Type</th><th>Values</th></tr></thead>
+        <tbody>
+          <tr><td><code>title</code></td><td>text</td><td>See <a href="#naming-a-game">How a game is named</a></td></tr>
+          <tr><td><code>rawg_id</code></td><td>integer or empty</td><td></td></tr>
+          <tr><td><code>igdb_id</code></td><td>integer or empty</td><td></td></tr>
+          <tr><td><code>steam_app_id</code></td><td>integer or empty</td><td></td></tr>
+          <tr><td><code>status</code></td><td>one of six words</td><td><code>wishlist</code> (want to play), <code>playing</code>, <code>paused</code>, <code>dropped</code>, <code>finished</code>, <code>gg</code> (played a game with no end)</td></tr>
+          <tr><td><code>rating</code></td><td>number or empty</td><td>Stars, 0 to 5 with one decimal (the app gives half stars)</td></tr>
+          <tr><td><code>hours_played</code></td><td>whole number or empty</td><td>Hours you say you played, 0 to 99999</td></tr>
+          <tr><td><code>completion</code></td><td>one of two words or empty</td><td><code>hundred_percent</code> (100&nbsp;%) or <code>platinum</code>; platinum outranks 100&nbsp;%</td></tr>
+          <tr><td><code>started_at</code></td><td>date-time or empty</td><td>When you started it; ISO 8601 with its offset (<code>2026-12-14T15:04:05.123+00:00</code>)</td></tr>
+          <tr><td><code>finished_at</code></td><td>date-time or empty</td><td>When you finished it; ISO 8601</td></tr>
+          <tr><td><code>added_at</code></td><td>date-time</td><td>When it entered your library; ISO 8601</td></tr>
+          <tr><td><code>updated_at</code></td><td>date-time</td><td>The last change to the row; ISO 8601</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Hours and the completion mark are what you declared in the app.</p>
+    <p>Titles are written as they are stored. If a title starts with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code>, a spreadsheet may read the cell as a formula: if a title looks odd, turn formulas off when you import the file.</p>
+
+    <h2>The JSON</h2>
+    <p>One object, with these keys:</p>
+    <ul>
+      <li><strong><code>format</code></strong>: always <code>"gamefold-export"</code>.</li>
+      <li><strong><code>format_version</code></strong>: the version of this page, now <code>1</code>.</li>
+      <li><strong><code>format_docs</code></strong>: the address of this page.</li>
+      <li><strong><code>exported_at</code></strong>: when you exported, ISO 8601.</li>
+      <li><strong><code>library</code></strong>: one object per game, with the same fields and values as the CSV columns. Empty is <code>null</code>.</li>
+      <li><strong><code>reviews</code></strong>: one object per review, oldest first: the <a href="#naming-a-game">game fields</a>, <code>rating</code> (0.5 to 5, or <code>null</code> for a review without stars), <code>review_title</code>, <code>text</code>, <code>is_spoiler</code> (true or false), <code>play_time_hours</code>, <code>platform</code> (as you typed it), <code>created_at</code>, <code>updated_at</code>.</li>
+      <li><strong><code>lists</code></strong>: one object per list, oldest first: <code>name</code>, <code>description</code>, <code>is_public</code>, <code>is_ranked</code> (the order is a ranking), <code>created_at</code>, <code>updated_at</code>, and <code>games</code>, in the list's order: the <a href="#naming-a-game">game fields</a>, <code>position</code> (0 is first), <code>note</code>, <code>added_at</code>.</li>
+    </ul>
+    <p>Your diary is built from your library's dates and your reviews, which are both in the file. Likes and comments are other players' actions, so they are not in it.</p>
+
+    <h2>When the format changes</h2>
+    <ul>
+      <li>A new field or column is added at the end, and the version stays: a reader ignores what it doesn't know.</li>
+      <li>Renaming, removing or changing what a field means raises <code>format_version</code>, and this page says what changed.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p>This export is how you use your right to data portability under Ecuador's LOPDP (art. 17). To have your data sent straight to another service, or for anything the files don't carry, email <a href="mailto:privacy@gamefold.app">privacy@gamefold.app</a>. See also our <a href="/privacy.html">Privacy Policy</a>.</p>
+
+    <a href="/" class="back-link">← Back to home</a>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <nav class="footer-nav" aria-label="Secondary">
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="/delete-account.html">Delete my account</a>
+    <a href="/support.html">Support</a>
+  </nav>
+  <p class="copy">&copy; GameFold 2026. Built in Ecuador.</p>
+</footer>
+
+</body>
+</html>
