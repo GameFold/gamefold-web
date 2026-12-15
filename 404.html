@@ -8,15 +8,17 @@
   <meta name="theme-color" content="#090B0F">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="stylesheet" href="/assets/styles.css">
-  <!-- The card a chat app shows for a link shared from the app
-       (GameFold/GameFold#1138). On /profile/, /review/ and /list/ a Cloudflare
-       Worker (workers/share-preview in the app repo) replaces this block with
-       the card of what was shared; these generic tags stay when it can't. -->
+  <!-- The card a chat app shows for any link GitHub Pages answers with this
+       page: the site's own card from index.html, true for a broken link too.
+       On /profile/, /review/ and /list/ a Cloudflare Worker (workers/share-preview
+       in the app repo, GameFold/GameFold#1138) replaces this block with the card
+       of what was shared, or with a generic card of that kind when it can't
+       show it. -->
   <!-- share-preview:start -->
   <meta property="og:site_name" content="GameFold">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Compartido desde GameFold">
-  <meta property="og:description" content="Alguien te compartió algo de GameFold. Ábrelo en la app de GameFold para verlo.">
+  <meta property="og:title" content="GameFold — Track. Review. Discover.">
+  <meta property="og:description" content="The social home for gamers. Track, review, and discover games with your community.">
   <meta property="og:image" content="https://gamefold.app/assets/icon.png">
   <meta name="twitter:card" content="summary">
   <!-- share-preview:end -->
