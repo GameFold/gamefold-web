@@ -8,6 +8,18 @@
   <meta name="theme-color" content="#090B0F">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="stylesheet" href="/assets/styles.css">
+  <!-- The card a chat app shows for a link shared from the app
+       (GameFold/GameFold#1138). On /profile/, /review/ and /list/ a Cloudflare
+       Worker (workers/share-preview in the app repo) replaces this block with
+       the card of what was shared; these generic tags stay when it can't. -->
+  <!-- share-preview:start -->
+  <meta property="og:site_name" content="GameFold">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compartido desde GameFold">
+  <meta property="og:description" content="Alguien te compartió algo de GameFold. Ábrelo en la app de GameFold para verlo.">
+  <meta property="og:image" content="https://gamefold.app/assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <!-- share-preview:end -->
 </head>
 <body>
 
@@ -58,7 +70,9 @@
   // On purpose it reads nothing about the profile, review or list: no name,
   // no game, no text. A page that shows nothing can't leak a private library
   // or a suspended, blocked or internal account. See "Shared links are https
-  // on gamefold.app" in the app repo's docs/DECISIONS.md.
+  // on gamefold.app" in the app repo's docs/DECISIONS.md. The card a chat app
+  // shows comes from the Worker in front of these paths, not from this script
+  // ("Shared links get a preview card in chats", GameFold/GameFold#1138).
   (function () {
     'use strict';
     var match = window.location.pathname.match(/^\/(profile|review|list)\/([^\/]+)\/?$/);
