@@ -101,7 +101,7 @@
     <ul>
       <li>Un campo o una columna nueva se agrega al final y la versión no cambia: quien lee ignora lo que no conoce.</li>
       <li>Cambiar el nombre de un campo, quitarlo o cambiar lo que significa sube <code>format_version</code>, y esta página dice qué cambió.</li>
-      <li><strong>Versión 2</strong> (15 de diciembre de 2026): un juego está en uno de cuatro estados, y uno jugado dice cómo te fue. <code>status</code> pasó de seis palabras a cuatro; <code>played_reason</code> y <code>has_finished</code> van justo después. El <code>finished</code> de la versión 1 ahora es <code>played</code> + <code>finished</code>, <code>gg</code> es <code>played</code> + <code>enough</code> y <code>dropped</code> es <code>played</code> + <code>not_for_me</code>.</li>
+      <li><strong>Versión 2</strong> (15 de diciembre de 2026): un juego está en uno de cuatro estados, y uno jugado dice cómo te fue. <code>status</code> pasó de seis palabras a cuatro; <code>played_reason</code> y <code>has_finished</code> van justo después. El <code>finished</code> de la versión 1 ahora es <code>played</code> + <code>finished</code>, <code>gg</code> es <code>played</code> + <code>enough</code> y <code>dropped</code> es <code>played</code> + <code>not_for_me</code>. <code>has_finished</code> es <code>true</code> en el <code>finished</code> de la versión 1 y en un juego <code>playing</code> o <code>paused</code> que tenía <code>finished_at</code>; <code>false</code> en el resto.</li>
     </ul>
 
     <h2>Preguntas</h2>

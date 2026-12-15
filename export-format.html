@@ -101,7 +101,7 @@
     <ul>
       <li>A new field or column is added at the end, and the version stays: a reader ignores what it doesn't know.</li>
       <li>Renaming, removing or changing what a field means raises <code>format_version</code>, and this page says what changed.</li>
-      <li><strong>Version 2</strong> (December 15, 2026): a game is in one of four states, and a played game says how it ended. <code>status</code> went from six words to four; <code>played_reason</code> and <code>has_finished</code> come right after it. Version 1's <code>finished</code> is now <code>played</code> + <code>finished</code>, <code>gg</code> is <code>played</code> + <code>enough</code>, and <code>dropped</code> is <code>played</code> + <code>not_for_me</code>.</li>
+      <li><strong>Version 2</strong> (December 15, 2026): a game is in one of four states, and a played game says how it ended. <code>status</code> went from six words to four; <code>played_reason</code> and <code>has_finished</code> come right after it. Version 1's <code>finished</code> is now <code>played</code> + <code>finished</code>, <code>gg</code> is <code>played</code> + <code>enough</code>, and <code>dropped</code> is <code>played</code> + <code>not_for_me</code>. <code>has_finished</code> is <code>true</code> for version 1's <code>finished</code> and for a <code>playing</code> or <code>paused</code> game that had a <code>finished_at</code>; <code>false</code> for the rest.</li>
     </ul>
 
     <h2>Questions</h2>
