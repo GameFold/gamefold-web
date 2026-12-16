@@ -28,6 +28,15 @@ The legal pages mirror the in-app text in `src/constants/legalContent.ts` (GameF
 
 A new signing key needs its fingerprint added here, or that build opens the browser. Android checks the file when the app is installed or updated; it must be served over HTTPS, with no redirect, as `application/json` (GitHub Pages does this; `.nojekyll` keeps the `.well-known` folder published). Check on a phone with `adb shell pm get-app-links com.gamefold.app`.
 
+## iOS Universal Links and saved passwords
+
+`/.well-known/apple-app-site-association` (no extension) is the iPhone's version of `assetlinks.json` ([GameFold#1046](https://github.com/GameFold/GameFold/issues/1046)). It names the iOS app as `BX6U65964N.app.gamefold`: the Apple team id, then the bundle id `app.gamefold`. Both are public; they ship in every build. It does two things:
+
+- `applinks`: the same links Android opens in the app open it on an iPhone. Each pattern is the app's Android `pathPrefix` (`intentFilters` in the app repo's `app.config.js`) followed by `*`, so the two platforms stay on the same paths. Add a path in both places, or one platform opens the web page.
+- `webcredentials`: iOS can save the password of a GameFold account, and suggest a strong one on sign-up, under `gamefold.app`.
+
+Apple asks for HTTPS with a valid certificate and no redirect. GitHub Pages serves a file with no extension as `application/octet-stream`; Apple's docs don't ask for a content type. iPhones don't read the file from here: Apple's CDN fetches it within a day of a change and phones check it about once a week. See what Apple has with `curl https://app-site-association.cdn-apple.com/a/v1/gamefold.app`.
+
 ## Local preview
 
 No build step. Open `index.html` in a browser, or serve locally:
