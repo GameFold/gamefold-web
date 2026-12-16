@@ -32,11 +32,11 @@
   <article class="legal-article">
     <h1 class="page-title">Política de Privacidad</h1>
     <p class="lang-switch"><a href="/privacy.html" hreflang="en" lang="en">Read in English</a></p>
-    <p class="last-updated">Última actualización: 14 de diciembre de 2026</p>
+    <p class="last-updated">Última actualización: 16 de diciembre de 2026</p>
 
     <div class="note">
       <strong>Resumen</strong>
-      Recopilamos los datos personales necesarios para que GameFold funcione: tu correo, tu nombre de usuario, tu fecha de nacimiento (para comprobar que tienes al menos 13 años) y todo lo que creas en la app. Si inicias sesión con Google, también recibimos tu nombre y un enlace a tu foto de perfil de Google. Si vinculas tu cuenta de Steam, guardamos tu SteamID y los juegos que eliges importar. Los informes de fallos están activados por defecto, nunca incluyen tu correo ni tu nombre de usuario, y puedes desactivarlos; la analítica de uso está desactivada salvo que la actives. Puedes eliminar tu cuenta en cualquier momento; en la sección 7 se explica qué se elimina de inmediato y qué caduca después.
+      Recopilamos los datos personales necesarios para que GameFold funcione: tu correo, tu nombre de usuario, tu fecha de nacimiento (para comprobar que tienes al menos 13 años) y todo lo que creas en la app. Si inicias sesión con Google, también recibimos tu nombre y un enlace a tu foto de perfil de Google. Si inicias sesión con Apple en iPhone, recibimos el nombre que eliges compartir y tu correo, o una dirección privada de Apple si lo ocultas. Si vinculas tu cuenta de Steam, guardamos tu SteamID y los juegos que eliges importar. Los informes de fallos están activados por defecto, nunca incluyen tu correo ni tu nombre de usuario, y puedes desactivarlos; la analítica de uso está desactivada salvo que la actives. Puedes eliminar tu cuenta en cualquier momento; en la sección 7 se explica qué se elimina de inmediato y qué caduca después.
     </div>
 
     <h2>1. Responsable del tratamiento</h2>
@@ -59,6 +59,11 @@
     <h3>De Google (solo si inicias sesión con Google)</h3>
     <ul>
       <li>Tu nombre y un enlace a tu foto de perfil de Google: Google los comparte cuando inicias sesión, y nuestro proveedor de autenticación (Supabase) los guarda con tu cuenta</li>
+    </ul>
+
+    <h3>De Apple (solo si inicias sesión con Apple, en iPhone)</h3>
+    <ul>
+      <li>Tu nombre, si eliges compartirlo, y tu correo electrónico: Apple los comparte la primera vez que inicias sesión, y nuestro proveedor de autenticación (Supabase) los guarda con tu cuenta. Si eliges "Ocultar mi correo electrónico" de Apple, recibimos una dirección privada que Apple crea para GameFold y que te reenvía nuestros correos, nunca tu correo real.</li>
     </ul>
 
     <h3>De Steam (solo si vinculas tu cuenta de Steam)</h3>
@@ -114,6 +119,7 @@
       <li><strong>Sentry</strong> (seguimiento de errores): recibe informes de fallos y errores sin identificadores personales. Está activado por defecto; puedes desactivarlo en Configuración. Privacidad: <a href="https://sentry.io/privacy" target="_blank" rel="noopener">sentry.io/privacy</a></li>
       <li><strong>RAWG API</strong> (datos de juegos): consultamos información de juegos por ti; no compartimos datos personales con RAWG.</li>
       <li><strong>Inicio de sesión con Google</strong> (autenticación opcional): si eliges iniciar sesión con Google, al proceso de autenticación se aplica la política de privacidad de Google.</li>
+      <li><strong>Iniciar sesión con Apple</strong> (autenticación opcional, en iPhone): si eliges iniciar sesión con Apple, al proceso de autenticación se aplica la política de privacidad de Apple. Cuando eliminas tu cuenta desde un iPhone, también le pedimos a Apple que retire el acceso de GameFold a tu Apple ID.</li>
       <li><strong>Steam</strong> (Valve; opcional, para vincular tu cuenta de Steam e importar tu biblioteca): inicias sesión con Steam en la propia página de Steam, y Steam solo nos da tu SteamID. Cuando pides importar tu biblioteca, le pedimos a Steam los juegos que tienes, con tu SteamID. Lo que conservamos de Steam se guarda con tu cuenta en los servidores de Supabase en Estados Unidos. Privacidad: <a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener">store.steampowered.com/privacy_agreement</a></li>
       <li><strong>Wikidata</strong> (emparejar juegos, solo cuando importas desde Steam): buscamos el número que Steam le da a cada uno de tus juegos (no tu SteamID) para encontrar el mismo juego en GameFold; no compartimos datos personales con Wikidata.</li>
       <li><strong>Expo</strong> (envío de notificaciones push): si las notificaciones de GameFold están activadas en tu dispositivo, cada una pasa por el servicio push de Expo para llegar a tu dispositivo, junto con su token de notificaciones push. Una notificación puede incluir el nombre del jugador que te siguió o al que le gustó tu reseña o tu lista, el nombre del juego o de la lista, e identificadores internos que la app usa para abrir la pantalla correcta. Privacidad: <a href="https://expo.dev/privacy" target="_blank" rel="noopener">expo.dev/privacy</a></li>
