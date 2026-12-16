@@ -5,6 +5,7 @@
         "appIDs": ["BX6U65964N.app.gamefold"],
         "components": [
           { "/": "/auth/confirm*", "comment": "Sign-up confirmation email (GameFold#183)" },
+          { "/": "/auth/reset-password*", "comment": "Password recovery email (GameFold#1246)" },
           { "/": "/profile/*", "comment": "Shared profile (GameFold#1128)" },
           { "/": "/review/*", "comment": "Shared review (GameFold#1128)" },
           { "/": "/list/*", "comment": "Shared list (GameFold#1128)" }
