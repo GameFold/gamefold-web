@@ -79,10 +79,11 @@
           <tr><td><code>added_at</code></td><td>fecha y hora</td><td>Cuándo entró a tu biblioteca; ISO 8601</td></tr>
           <tr><td><code>updated_at</code></td><td>fecha y hora</td><td>El último cambio de la fila; ISO 8601</td></tr>
           <tr><td><code>note</code></td><td>texto o vacío</td><td>Tu nota privada del juego, de hasta 280 caracteres («esperando el parche»). En la app solo la ves tú</td></tr>
+          <tr><td><code>played_on</code></td><td>una palabra o vacío</td><td>La familia de plataformas en la que lo jugaste, como la nombra RAWG: <code>pc</code>, <code>playstation</code>, <code>xbox</code>, <code>nintendo</code>, <code>ios</code>, <code>android</code>, <code>mac</code>, <code>linux</code>, <code>web</code>, <code>atari</code>, <code>commodore-amiga</code>, <code>sega</code>, <code>3do</code> o <code>neo-geo</code></td></tr>
         </tbody>
       </table>
     </div>
-    <p>Las horas y la marca de completado son lo que declaraste en la app.</p>
+    <p>Las horas, la marca de completado y dónde jugaste son lo que declaraste en la app.</p>
     <p>Los títulos y las notas van tal como están guardados. Si un título o una nota empieza con <code>=</code>, <code>+</code>, <code>-</code> o <code>@</code>, una hoja de cálculo puede leer la celda como una fórmula: si una celda se ve rara, desactiva las fórmulas al importar el archivo.</p>
 
     <h2>El JSON</h2>
@@ -104,6 +105,7 @@
       <li>Cambiar el nombre de un campo, quitarlo o cambiar lo que significa sube <code>format_version</code>, y esta página dice qué cambió.</li>
       <li><strong>Versión 2</strong> (15 de diciembre de 2026): un juego está en uno de cuatro estados, y uno jugado dice cómo te fue. <code>status</code> pasó de seis palabras a cuatro; <code>played_reason</code> y <code>has_finished</code> van justo después. El <code>finished</code> de la versión 1 ahora es <code>played</code> + <code>finished</code>, <code>gg</code> es <code>played</code> + <code>enough</code> y <code>dropped</code> es <code>played</code> + <code>not_for_me</code>. <code>has_finished</code> es <code>true</code> en el <code>finished</code> de la versión 1 y en un juego <code>playing</code> o <code>paused</code> que tenía <code>finished_at</code>; <code>false</code> en el resto.</li>
       <li>Ese mismo día, una columna <code>note</code> al final de la biblioteca: tu nota privada de cada juego. Es nueva, así que la versión no cambió.</li>
+      <li>También ese día, una columna <code>played_on</code> al final de la biblioteca: la familia de plataformas en la que jugaste cada juego. Es nueva, así que la versión no cambió.</li>
     </ul>
 
     <h2>Preguntas</h2>
