@@ -38,6 +38,14 @@ A new signing key needs its fingerprint added here, or that build opens the brow
 
 Apple asks for HTTPS with a valid certificate and no redirect. GitHub Pages serves a file with no extension as `application/octet-stream`; Apple's docs don't ask for a content type. iPhones don't read the file from here: Apple's CDN fetches it within a day of a change and phones check it about once a week. See what Apple has with `curl https://app-site-association.cdn-apple.com/a/v1/gamefold.app`.
 
+## Email logo
+
+`/assets/email/logo.png` is the logo the app's auth emails load (sign-up confirmation, password recovery and the account-deletion code; [GameFold#1310](https://github.com/GameFold/GameFold/issues/1310)). It is the F of the app icon alone on a transparent background, 120×120 (three times the 40 px the emails show it at) and about 6 KB.
+
+- **Don't point the emails at `/assets/icon.png`.** That one is 1024×1024 (363 KB) and opaque: Gmail's dark mode puts it on a white square.
+- Made from `assets/images/adaptive-icon.png` in the app repo: cropped to the F with a 12 % margin, resized to 120 px and saved as a 256-colour PNG that keeps the soft edges' transparency.
+- Changing it changes every email already sent, as well as new ones. Check it in Gmail for Android, light and dark, as `docs/SECURITY.md` ("How the emails look") in the app repo describes.
+
 ## Local preview
 
 No build step. Open `index.html` in a browser, or serve locally:
