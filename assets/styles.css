@@ -143,6 +143,7 @@ a:hover {
 
 .cta:hover {
   background: var(--accent-dark);
+  color: var(--bg); /* a:hover would paint the text the background's colour */
   text-decoration: none;
   transform: translateY(-1px);
 }
