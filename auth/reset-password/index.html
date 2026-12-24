@@ -25,6 +25,7 @@
 <main class="confirm-page">
   <h1 id="title">Open this link on your phone</h1>
   <p id="message">You choose your new password in the GameFold app. Open the link from the email on the phone where you have GameFold: the app opens and asks for it.</p>
+  <a id="open-app" class="cta" hidden>Open in GameFold</a>
   <a id="play" class="cta" href="https://play.google.com/store/apps/details?id=com.gamefold.app">Get GameFold on Google Play</a>
   <p id="update" class="hint">Have GameFold on this phone and still ended up here? Update it from Google Play, then tap the link in the email again.</p>
   <p id="expiry" class="hint">The link works once and expires in an hour. If it expired, tap “Forgot password?” in the app to get a new one.</p>
@@ -50,14 +51,16 @@
   // links here with ?token_hash=…&type=recovery&lang=en|es. With GameFold
   // installed, a verified App Link (Android) or Universal Link (iPhone) opens
   // the app, which verifies the token and asks for the new password, and this
-  // page never loads. It loads without the app, on a computer, or on a build
-  // from before #1246.
+  // page never loads. It loads without the app, on a computer, on a build from
+  // before #1246, or when an Android browser keeps the link: Outlook opens it
+  // in Edge, which asks before opening GameFold (#1292).
   //
   // On purpose this page never verifies the token and sets no password: the
   // account lives in the app, and mail scanners open links on their own, so a
   // page that verified would use the token up. It only says where to open the
-  // link and leads to Google Play. See "The password-recovery link is a
-  // verified https link on gamefold.app" in the app repo's docs/DECISIONS.md.
+  // link, leads to Google Play and, on Android, has a button that hands the
+  // link to the app (#1474). See "The password-recovery link is a verified
+  // https link on gamefold.app" in the app repo's docs/DECISIONS.md.
   (function () {
     'use strict';
 
@@ -69,7 +72,13 @@
         play: 'Get GameFold on Google Play',
         update: 'Have GameFold on this phone and still ended up here? Update it from Google Play, then tap the link in the email again.',
         expiry: 'The link works once and expires in an hour. If it expired, tap “Forgot password?” in the app to get a new one.',
-        support: 'Need help? Write to'
+        support: 'Need help? Write to',
+        app: {
+          title: 'Choose your new password',
+          message: 'The link from the email stayed in your browser. Tap the button and GameFold opens to ask for the password.',
+          open: 'Open in GameFold',
+          update: 'Don’t have GameFold on this phone, or the button doesn’t open it? Install or update it from Google Play, then tap the link in the email again.'
+        }
       },
       es: {
         docTitle: 'Restablece tu contraseña — GameFold',
@@ -78,18 +87,45 @@
         play: 'Descárgala en Google Play',
         update: '¿Tienes GameFold en este teléfono y aun así llegaste aquí? Actualízala desde Google Play y vuelve a tocar el enlace del correo.',
         expiry: 'El enlace sirve una sola vez y vence en una hora. Si venció, toca «¿Olvidaste tu contraseña?» en la app para pedir otro.',
-        support: '¿Necesitas ayuda? Escríbenos a'
+        support: '¿Necesitas ayuda? Escríbenos a',
+        app: {
+          title: 'Elige tu nueva contraseña',
+          message: 'El enlace del correo se quedó en el navegador. Toca el botón y GameFold se abrirá para pedírtela.',
+          open: 'Abrir en GameFold',
+          update: '¿No tienes GameFold en este teléfono o el botón no la abre? Instálala o actualízala desde Google Play y vuelve a tocar el enlace del correo.'
+        }
       }
     };
 
-    var langParam = new URLSearchParams(window.location.search).get('lang');
+    // The link that hands this page's own https address to the app, or null
+    // when there is nothing to hand over. Only Android understands intent://.
+    //
+    // - The package is fixed, so no other app can receive the token. Never
+    //   gamefold:// here: any app can declare that scheme.
+    // - The token is checked first: a crafted address can't add anything after
+    //   "#Intent". type and lang are ours, not copied.
+    function appLink(params, lang) {
+      var tokenHash = params.get('token_hash') || '';
+      if (!/Android/.test(navigator.userAgent)) return null;
+      if (params.get('type') !== 'recovery') return null;
+      if (!/^[A-Za-z0-9_-]{20,128}$/.test(tokenHash)) return null;
+      return 'intent://gamefold.app/auth/reset-password/?token_hash=' + tokenHash +
+        '&type=recovery&lang=' + lang +
+        '#Intent;scheme=https;package=com.gamefold.app;end';
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var langParam = params.get('lang');
     var lang = langParam === 'es' || langParam === 'en'
       ? langParam
       : (/^es\b/i.test(navigator.language || '') ? 'es' : 'en');
     var text = COPY[lang];
 
-    // The token is no use here: drop it from the address bar and the history
-    // entry, so a copied or shared URL doesn't carry it.
+    var openInApp = appLink(params, lang);
+
+    // Drop the token from the address bar and the history entry, so a copied
+    // or shared URL doesn't carry it. Only the button keeps it, until the page
+    // closes or reloads.
     window.history.replaceState(null, '', window.location.pathname + '?lang=' + lang);
 
     document.documentElement.lang = lang;
@@ -100,6 +136,17 @@
     document.getElementById('update').textContent = text.update;
     document.getElementById('expiry').textContent = text.expiry;
     document.getElementById('support-label').textContent = text.support;
+
+    if (openInApp) {
+      var openButton = document.getElementById('open-app');
+      openButton.href = openInApp;
+      openButton.textContent = text.app.open;
+      openButton.hidden = false;
+      document.getElementById('play').classList.add('secondary');
+      document.getElementById('title').textContent = text.app.title;
+      document.getElementById('message').textContent = text.app.message;
+      document.getElementById('update').textContent = text.app.update;
+    }
   })();
 </script>
 
