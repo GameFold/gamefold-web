@@ -32,7 +32,7 @@
   <article class="legal-article">
     <h1 class="page-title">Privacy Policy</h1>
     <p class="lang-switch"><a href="/es/privacy.html" hreflang="es" lang="es">Leer en español</a></p>
-    <p class="last-updated">Last updated: December 18, 2026</p>
+    <p class="last-updated">Last updated: December 24, 2026</p>
 
     <div class="note">
       <strong>Summary</strong>
@@ -52,6 +52,7 @@
     <ul>
       <li>Email address — for authentication and account recovery</li>
       <li>Username — public identifier within the app</li>
+      <li>Name — optional. It is shown instead of your username, and it is public too.</li>
       <li>Profile bio and avatar — optional. Your avatar is a generated image or an emoji you pick; the app has no photo upload.</li>
     </ul>
 
@@ -74,15 +75,20 @@
     <h3>User-generated content</h3>
     <ul>
       <li>Game reviews, ratings, and lists you create</li>
-      <li>Your game library (the games you add, their status and your rating). It is private unless you make it public: the app asks after you add your first game, and you can change it at any time in Settings &gt; Privacy &amp; Safety. Even when it is private, other users can see how many games you are playing and have finished, but not which ones.</li>
-      <li>Follow relationships and social interactions</li>
+      <li>Comments you write on reviews and lists. Anyone who can see that review or list can read them, unless one of you has blocked the other.</li>
+      <li>Your game library: the games you add, their status, your rating, and what you say about how you played each one (the hours, the platform, how it ended, and whether you got 100% or the platinum), with the dates you started and finished it. It is private unless you make it public: the app asks after you add your first game, and you can change it at any time in Settings &gt; Privacy &amp; Safety. Even when it is private, other users can see how many games you are playing and have finished, but not which ones.</li>
+      <li>Your private note on a game. No other player can see it, even if your library is public. It is stored on our servers, like the rest of your content, and we don't read it, unless you ask us to or the law requires it.</li>
+      <li>The favorite games you choose to show on your profile, up to 4. Anyone who can see your profile can see them, even if your library is private.</li>
+      <li>Follow relationships and social interactions, such as the likes you give</li>
+      <li>Who you block. We don't tell them, and no other player can see your list of blocked users.</li>
+      <li>The reports you send: what you reported, the reason, and anything you write to us. We read them to moderate, and we don't tell the other person who reported them.</li>
       <li>What you unlock inside the app, such as hidden extras and badges, and the date you unlocked each one. Only you can see it.</li>
     </ul>
 
     <h3>Automatically collected data</h3>
     <ul>
       <li>Crash and error reports (Sentry) — on by default, you can turn them off in Settings. A report contains the error and its stack trace, technical details of your device and the app (such as device model, operating system, app version, language, and time zone), the recent in-app steps that led to the error, and a random identifier. It never contains your email, username, IP address, screenshots, or recordings of your screen.</li>
-      <li>Usage analytics (PostHog) — only if you opt in. Events such as viewing a game, adding a game to your library, creating a review or list, visiting a player's profile, or following a player, linked to your random account ID and the date your account was created, plus technical details of your device and the app: device manufacturer and model, operating system, the app's name, version, and build, language and region, time zone, screen size, and a random ID for each app session. PostHog may use the IP address of the request to estimate your approximate location (such as your country or city). We never send your email to PostHog.</li>
+      <li>Usage analytics (PostHog) — only if you opt in. Events such as viewing a game, adding a game to your library, creating a review or list, visiting a player's profile, following or blocking a player, or sending a report, linked to your random account ID and the date your account was created, plus technical details of your device and the app: device manufacturer and model, operating system, the app's name, version, and build, language and region, time zone, screen size, and a random ID for each app session. PostHog may use the IP address of the request to estimate your approximate location (such as your country or city). We never send your email to PostHog.</li>
       <li>Push notification token — only if notifications from GameFold are enabled on your device. An identifier for your device that lets us send it notifications. We store it with your account and pass it to Expo to deliver them.</li>
     </ul>
 
@@ -138,7 +144,8 @@
     <h2>7. Data Retention</h2>
     <ul>
       <li><strong>Account data</strong>: Retained as long as your account is active. Deleted when you delete your account.</li>
-      <li><strong>User-generated content</strong> (reviews, lists): Retained as long as your account is active. Permanently deleted upon account deletion via cascade.</li>
+      <li><strong>User-generated content</strong> (reviews, ratings, lists, comments, library, private notes, favorite games, blocks, and the reports you send): Retained as long as your account is active. Permanently deleted upon account deletion via cascade. A private note is also deleted when you remove its game from your library.</li>
+      <li><strong>Reports about you</strong>: A report that another player sent about you or your content is theirs, so it is not deleted with your account. It is deleted if they delete theirs. It keeps the reason and what they wrote to us, not the content you deleted.</li>
       <li><strong>Analytics data</strong>: Linked only to a random account ID (pseudonymous). Individual event data is not retained beyond 90 days.</li>
       <li><strong>Error logs</strong>: Retained for up to 30 days in Sentry, then automatically purged.</li>
       <li><strong>Push notification tokens</strong>: Cleared upon sign-out or account deletion, and when you turn off GameFold's notifications in your device's settings (the next time you open the app).</li>
