@@ -154,6 +154,20 @@ a:hover {
   cursor: default;
 }
 
+/* A second button under the main one */
+.cta.secondary {
+  display: block;
+  width: fit-content;
+  margin: 1rem auto 0;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--text-muted);
+}
+
+.cta.secondary:hover {
+  border-color: var(--accent);
+}
+
 /* Features grid (landing) */
 .features {
   display: grid;
